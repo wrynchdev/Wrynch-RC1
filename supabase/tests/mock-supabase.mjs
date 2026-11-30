@@ -86,7 +86,7 @@ createServer(async (req, res) => {
       if (users.has(email)) return send(res, 422, { msg: 'User already registered' });
       const u = { id: randomUUID(), email, password };
       users.set(email, u);
-      psql(`insert into auth.users values (:'id', :'email');`, { id: u.id, email });
+      psql(`insert into auth.users (id, email, email_confirmed_at) values (:'id', :'email', now());`, { id: u.id, email });
       return send(res, 200, sessionFor(u));
     }
     if (url.pathname === '/auth/v1/token') {
