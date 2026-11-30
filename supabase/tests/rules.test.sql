@@ -35,13 +35,13 @@ select t.act('anon', null);
 select t.expect_error($$ select public.record_pilot_request('{"shopName":"X","contactName":"Y","email":"y@x.test"}') $$, '%permission denied%');
 select t.act('authenticated', '00000000-0000-0000-0000-00000000000a');
 select t.expect_error($$ select public.record_pilot_request('{"shopName":"X","contactName":"Y","email":"y@x.test"}') $$, '%permission denied%');
-select t.expect_error($ select public.approve_pilot_request(gen_random_uuid()) $, '%permission denied%');
-select t.expect_error($ select * from public.pilot_request $, '%permission denied%');
-select t.expect_error($ select public.training_eligible(gen_random_uuid()) $, '%permission denied%');
-select t.expect_error($ select public.default_template(gen_random_uuid()) $, '%permission denied%');
-select t.expect_error($ select public.template_for(gen_random_uuid(), gen_random_uuid()) $, '%permission denied%');
-select t.expect_error($ select public.template_check_off(gen_random_uuid(), 'x') $, '%permission denied%');
-select t.expect_error($ select public.usable_check_in(gen_random_uuid(), 1, 'x') $, '%permission denied%');
+select t.expect_error($$ select public.approve_pilot_request(gen_random_uuid()) $$, '%permission denied%');
+select t.expect_error($$ select * from public.pilot_request $$, '%permission denied%');
+select t.expect_error($$ select public.training_eligible(gen_random_uuid()) $$, '%permission denied%');
+select t.expect_error($$ select public.default_template(gen_random_uuid()) $$, '%permission denied%');
+select t.expect_error($$ select public.template_for(gen_random_uuid(), gen_random_uuid()) $$, '%permission denied%');
+select t.expect_error($$ select public.template_check_off(gen_random_uuid(), 'x') $$, '%permission denied%');
+select t.expect_error($$ select public.usable_check_in(gen_random_uuid(), 1, 'x') $$, '%permission denied%');
 select t.expect_error($$ select public.create_shop('Sneaky Auto', 'Me', '{"sections":[]}') $$, '%pilot program%');
 select t.act('service_role', null);
 insert into t.ids select 'pilot', public.record_pilot_request('{"shopName":"Demo Auto","contactName":"Jordan L.","email":"Owner@Shop.test","techs":"4","template":{"points":[]}}');
@@ -53,9 +53,9 @@ select t.eq((select length(v) from t.ids where k = 'pilot_token'), 64, 'pilot li
 
 -- A valid bearer token cannot be claimed by a different or unverified account.
 select t.act('authenticated', '00000000-0000-0000-0000-00000000000c');
-select t.expect_error($ select public.create_shop('Wrong Email Auto', 'Stranger', '{"sections":[]} ', (select v from t.ids where k = 'pilot_token')) $, '%different email address%');
+select t.expect_error($$ select public.create_shop('Wrong Email Auto', 'Stranger', '{"sections":[]} ', (select v from t.ids where k = 'pilot_token')) $$, '%different email address%');
 select t.act('authenticated', '00000000-0000-0000-0000-00000000000d');
-select t.expect_error($ select public.create_shop('Unverified Auto', 'Unverified', '{"sections":[]} ', (select v from t.ids where k = 'pilot_token')) $, '%Verify your email%');
+select t.expect_error($$ select public.create_shop('Unverified Auto', 'Unverified', '{"sections":[]} ', (select v from t.ids where k = 'pilot_token')) $$, '%Verify your email%');
 select t.act('anon', null);
 select t.eq(public.pilot_invite((select v from t.ids where k = 'pilot_token')) is not null, true, 'rejected pilot claims do not consume the token');
 select t.eq(public.pilot_invite((select v from t.ids where k = 'pilot_token')) ->> 'shopName', 'Demo Auto', 'pilot link shows the shop name');
@@ -76,9 +76,9 @@ select t.expect_error($$ select public.create_shop('Bad', 'X', '{"sections":[{"i
 -- 2. Invite a technician; they accept.
 insert into t.ids select 'invite', public.invite_member((select v::uuid from t.ids where k = 'shop'), 'tech@shop.test', 'technician');
 select t.act('authenticated', '00000000-0000-0000-0000-00000000000c');
-select t.expect_error($ select public.accept_invite((select v from t.ids where k = 'invite'), 'Wrong Account') $, '%different email address%');
+select t.expect_error($$ select public.accept_invite((select v from t.ids where k = 'invite'), 'Wrong Account') $$, '%different email address%');
 select t.act('authenticated', '00000000-0000-0000-0000-00000000000d');
-select t.expect_error($ select public.accept_invite((select v from t.ids where k = 'invite'), 'Unverified') $, '%Verify your email%');
+select t.expect_error($$ select public.accept_invite((select v from t.ids where k = 'invite'), 'Unverified') $$, '%Verify your email%');
 select t.act('authenticated', '00000000-0000-0000-0000-00000000000b');
 select public.accept_invite((select v from t.ids where k = 'invite'), 'Marcus T.');
 select t.expect_error($$ select public.accept_invite((select v from t.ids where k = 'invite'), 'Again') $$, '%no longer valid%');
