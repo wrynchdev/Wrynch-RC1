@@ -11,7 +11,7 @@ DECLARE
   r record;
 BEGIN
   FOR r IN
-    SELECT table_schema, table_name, column_name
+    SELECT table_schema, table_name, column_name, grantee
       FROM information_schema.column_privileges
      WHERE table_schema = 'public'
        AND grantee IN ('anon', 'authenticated')
@@ -20,9 +20,7 @@ BEGIN
     EXECUTE format(
       'REVOKE REFERENCES (%I) ON TABLE %I.%I FROM %I',
       r.column_name, r.table_schema, r.table_name,
-      CASE WHEN EXISTS (
-        SELECT 1 FROM information_schema.enabled_roles WHERE role_name = 'anon'
-      ) THEN 'anon' ELSE 'authenticated' END
+      r.grantee
     );
   END LOOP;
 END
