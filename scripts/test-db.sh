@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 run() {
   psql "$1" -v ON_ERROR_STOP=1 -q -f supabase/tests/shim.sql
   for f in supabase/migrations/*.sql; do psql "$1" -v ON_ERROR_STOP=1 -q -f "$f"; done
-  psql "$1" -v ON_ERROR_STOP=1 -q -o /dev/null -f supabase/tests/rules.test.sql
+  for f in supabase/tests/*.test.sql; do psql "$1" -v ON_ERROR_STOP=1 -q -o /dev/null -f "$f"; done
 }
 
 if [ -n "${DATABASE_URL:-}" ]; then run "$DATABASE_URL"; exit 0; fi
