@@ -3,7 +3,7 @@ import { assessFitment, type FitmentAssessment, type FitmentRule, type VehicleSt
 export interface FitmentCandidate { partId:string; rule:FitmentRule; }
 export interface FitmentExplanation extends FitmentAssessment { partId:string; evidenceQuality:"strong"|"mixed"|"weak"|"none"; }
 
-export function evaluateStaticFitment(state:VehicleState,candidate:FitmentCandidate):FitmentExplanation {
+export function evaluateStaticFitment(_state:VehicleState,candidate:FitmentCandidate):FitmentExplanation {
   const assessment=assessFitment([candidate.rule]);
   const evidenceQuality=candidate.rule.evidence&&candidate.rule.source?"strong":candidate.rule.evidence||candidate.rule.source?"mixed":candidate.rule.confidence!=null?"weak":"none";
   return {...assessment,partId:candidate.partId,evidenceQuality};
