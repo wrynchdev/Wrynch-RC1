@@ -1,4 +1,3 @@
-import type { NodeType } from "./vkng.js";
 export type MappingRelation = "equivalent"|"broader"|"narrower"|"related";
 export interface StandardsMapping { vkng:string; external:string; mapping:MappingRelation; standard:string; version:string; confidence:number; notes?:string; }
 export function validateMapping(m:StandardsMapping):string[] {
