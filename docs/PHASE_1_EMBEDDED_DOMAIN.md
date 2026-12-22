@@ -27,6 +27,8 @@ The VKNG JSON-LD context and JSON Schema are preserved under `src/vkng/ontology/
 
 - `src/domain/adapters/vkng/component-map.ts`: versioned mapping from legacy Wrynch numeric ontology class IDs to stable VKNG component-class IDs. Vehicle position remains a separate attribute. Missing mappings return unresolved rather than guessing from labels.
 - `src/domain/adapters/vkng/vehicle-state.ts`: projects a Wrynch vehicle record into a VKNG vehicle state using Wrynch's known current configuration. It deliberately does not fabricate factory configuration.
+- `src/vkng/ontology/wrynch-component-seed.v1.3.json`: candidate seed containing all 282 Wrynch ontology classes, including 10 fluid classes, with proposed canonical identifiers. It is explicitly marked non-authoritative and is not activated for production writes.
+- `scripts/validate-vkng-component-seed.mjs` and `npm run validate:vkng-seed`: verify the candidate seed stays synchronized with the current Wrynch ontology source.
 - `src/domain/vkng-adapter.test.ts`: tests for mapping resolution, version mismatch, malformed keys, and mapping validation.
 - `src/domain/vkng-vehicle-state.test.ts`: tests for vehicle projection and explicit omission of unknown factory state.
 
@@ -46,7 +48,7 @@ The repository's configured typecheck and test commands have not yet been execut
 
 1. Run Wrynch typecheck, tests, and build against this branch.
 2. Fix any module/compiler incompatibilities before wiring UI.
-3. Build the initial component-class crosswalk from the authoritative Wrynch ontology and VKNG semantic catalog; do not populate mappings by matching display labels alone.
+3. Review and approve the 282 candidate component-class mappings against the VKNG semantic catalog; do not activate candidate IDs by matching display labels alone.
 4. Add persistence adapters behind Wrynch's existing authorized server/database boundary.
 5. Add tenant-safe component timeline queries that merge confirmed inspection/repair events with VKNG state history.
 6. Connect Fast Lane and advisor component history to the adapter, preserving Wrynch review gates.
