@@ -31,6 +31,7 @@ The VKNG JSON-LD context and JSON Schema are preserved under `src/vkng/ontology/
 - `scripts/validate-vkng-component-seed.mjs` and `npm run validate:vkng-seed`: verify the candidate seed stays synchronized with the current Wrynch ontology source.
 - `src/domain/vkng-adapter.test.ts`: tests for mapping resolution, version mismatch, malformed keys, and mapping validation.
 - `src/domain/vkng-vehicle-state.test.ts`: tests for vehicle projection and explicit omission of unknown factory state.
+- `src/domain/vkng-tenant-adapter.test.ts`: tests that pending/rejected observations and cross-tenant or cross-vehicle records do not enter confirmed history.
 
 ## Deliberately not done
 
@@ -42,7 +43,9 @@ The VKNG JSON-LD context and JSON Schema are preserved under `src/vkng/ontology/
 
 ## Verification status
 
-The repository's configured typecheck and test commands have not yet been executed in a local build environment. The GitHub connector reported no Actions workflow runs for the latest branch commit. Therefore these changes are not yet verified as compiling or passing tests.
+The 282-class candidate seed was cross-checked against Wrynch ontology v1.3.0: 282 source classes, 282 seed entries, 282 unique names, 282 unique proposed IDs, and no field mismatches. This check was performed against the repository source data; the committed validation script has not yet been run.
+
+The repository's configured typecheck, unit tests, and production build have not yet been executed in a local build environment. The GitHub connector reported no Actions workflow runs for the latest branch commit. Therefore the TypeScript changes are not yet verified as compiling or passing tests.
 
 ## Next work
 
