@@ -25,8 +25,7 @@ export function legacyComponentKey(classId: number, position: string | null): Co
 
 export function validateClassMappings(mappings: WrynchVkngClassMapping[]): string[] {
   const issues: string[] = [];
-  const ids = new Set<number>();
-  const canonicalBySource = new Set<string>();
+  const sourceKeys = new Set<string>();
   for (const mapping of mappings) {
     if (!mapping.wrynchOntologyVersion.trim()) issues.push("Mapping is missing its Wrynch ontology version.");
     if (!Number.isInteger(mapping.wrynchClassId) || mapping.wrynchClassId < 0) {
@@ -34,11 +33,9 @@ export function validateClassMappings(mappings: WrynchVkngClassMapping[]): strin
     }
     if (!mapping.wrynchClassName.trim()) issues.push(`Class ${mapping.wrynchClassId} is missing its name.`);
     if (!mapping.canonicalComponentId.trim()) issues.push(`Class ${mapping.wrynchClassId} is missing its canonical VKNG identifier.`);
-    if (ids.has(mapping.wrynchClassId)) issues.push(`Duplicate Wrynch class mapping: ${mapping.wrynchClassId}.`);
-    ids.add(mapping.wrynchClassId);
     const sourceKey = `${mapping.wrynchOntologyVersion}:${mapping.wrynchClassId}`;
-    if (canonicalBySource.has(sourceKey)) issues.push(`Duplicate ontology mapping key: ${sourceKey}.`);
-    canonicalBySource.add(sourceKey);
+    if (sourceKeys.has(sourceKey)) issues.push(`Duplicate ontology mapping key: ${sourceKey}.`);
+    sourceKeys.add(sourceKey);
   }
   return issues;
 }
