@@ -10,6 +10,26 @@ test('component map parser accepts only a string-to-string object', () => {
   assert.throws(() => parseVkngComponentMap('{"brake_pad":3}'), /non-empty string/);
 });
 
+test('versioned component registry activates only explicitly approved, version-matched mappings', () => {
+  const registry = {
+    registryVersion: '1.0.0',
+    wrynchOntologyVersion: '1.3.0',
+    approvedMappings: [
+      { status: 'approved', wrynchOntologyVersion: '1.3.0', wrynchClassId: 4, wrynchClassName: 'tire', canonicalComponentId: 'vkng:tire' },
+    ],
+  };
+  assert.deepEqual(parseVkngComponentMap(JSON.stringify(registry)), { tire: 'vkng:tire' });
+  assert.deepEqual(parseVkngComponentMap(JSON.stringify({ ...registry, approvedMappings: [] })), {});
+  assert.throws(() => parseVkngComponentMap(JSON.stringify({
+    ...registry,
+    approvedMappings: [{ ...registry.approvedMappings[0], status: 'candidate_requires_review' }],
+  })), /must match the registry ontology version/);
+  assert.throws(() => parseVkngComponentMap(JSON.stringify({
+    ...registry,
+    approvedMappings: [registry.approvedMappings[0], { ...registry.approvedMappings[0], wrynchClassId: 5 }],
+  })), /duplicate Wrynch class IDs or names/);
+});
+
 test('real adapter sends tenant-scoped RPC calls with server credentials and stable IDs', async () => {
   const calls: { url: string; init: RequestInit }[] = [];
   const fetcher: typeof fetch = async (input, init = {}) => {
