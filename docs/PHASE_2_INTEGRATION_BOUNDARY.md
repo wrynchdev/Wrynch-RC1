@@ -72,3 +72,12 @@ VKNG's currently inspected component-catalog migration seeds only a small subset
 ## Verification still required
 
 The code and migration review above is static. Typecheck, unit tests, seed validation, build, live RPC permission checks, RLS tests, and a staging sync rehearsal remain required before this branch can be marked ready to merge.
+
+## Phase 2 implementation added to this branch
+
+- Added `POST /api/vkng-history`. It authenticates the Wrynch caller, loads the inspection through the existing user-scoped RPC, derives the shop from that inspection, resolves the linked VKNG vehicle, and reads confirmed history for a configured component. The browser cannot submit a tenant ID or canonical vehicle UUID.
+- Added support for a versioned `VKNG_COMPONENT_MAP_JSON` envelope. Only rows explicitly marked `approved` and matching the declared Wrynch ontology version become active. Duplicate class IDs/names, malformed rows, and version mismatches fail closed.
+- Added `src/vkng/ontology/wrynch-component-mappings.v1.3.json` as the source-controlled registry baseline. It intentionally contains zero approved mappings until the target VKNG catalog has been verified.
+- Added parser tests for approved-only activation, ontology-version matching, empty registries, and duplicate rejection.
+
+The existing flat JSON mapping remains accepted for deployment compatibility. It should be migrated to the versioned envelope after the actual VKNG catalog has been audited. No mappings have been activated by this change.
