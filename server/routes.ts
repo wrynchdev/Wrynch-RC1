@@ -552,6 +552,42 @@ export const vkngSync: Handler = route({
   },
 });
 
+// POST /api/vkng-history { inspectionId, className } -> confirmed component history.
+// The client supplies only a Wrynch class name. Shop and vehicle identity are derived from
+// an inspection the signed-in user can access; VKNG service credentials remain server-only.
+export const vkngHistory: Handler = route({
+  POST: async (req) => {
+    const jwt = bearer(req);
+    rateLimit(req, 'vkng-history', 30, 60_000);
+    const { inspectionId, className } = await readJson<{ inspectionId: string; className: string }>(req);
+    if (typeof inspectionId !== 'string' || !inspectionId.trim()) throw new HttpError(400, 'Send an inspection ID');
+    if (typeof className !== 'string' || !className.trim()) throw new HttpError(400, 'Send a component class name');
+    const { vehicle } = await loadAsUser(jwt, inspectionId);
+    const info = await rpc<{ shopId: string; status: string }>('tekmetric_export_info', { p_inspection: inspectionId }, jwt);
+    if (!info.shopId) throw new HttpError(403, 'Could not verify this inspection’s shop');
+    const vkngUrl = env('VKNG_SUPABASE_URL');
+    const vkngKey = env('VKNG_SUPABASE_SERVICE_ROLE_KEY');
+    if (!vkngUrl || !vkngKey) throw new HttpError(503, 'VKNG server connection is not configured');
+    let componentMap: Record<string, string>;
+    try { componentMap = parseVkngComponentMap(env('VKNG_COMPONENT_MAP_JSON')); }
+    catch { throw new HttpError(500, 'VKNG component mapping configuration is invalid'); }
+    const canonicalComponentId = componentMap[className];
+    if (!canonicalComponentId) return json({ history: [], resolution: 'unmapped' });
+    const adapter = createVkngServerAdapter({ url: vkngUrl, serviceKey: vkngKey, componentMap });
+    const resolved = await adapter.resolveVehicle({
+      tenantId: info.shopId, wrynchVehicleId: vehicle.id, vin: vehicle.vin,
+      year: vehicle.year, make: vehicle.make, model: vehicle.model, trim: vehicle.trim,
+    });
+    if (resolved.resolution !== 'resolved' || !resolved.canonicalVehicleId) {
+      return json({ history: [], resolution: resolved.resolution });
+    }
+    const history = await adapter.getComponentHistory({
+      tenantId: info.shopId, vehicleId: resolved.canonicalVehicleId, canonicalComponentId,
+    });
+    return json({ history, resolution: 'resolved' });
+  },
+});
+
 // ------------------------------------------------------------------ training data (Wrynch staff only)
 
 // GET /api/training -> { items: [{ mediaId, url, shop, vehicle, stage, parts }], stats }
@@ -617,7 +653,7 @@ export const trainingExport: Handler = route({
 
 export const ROUTES: Record<string, Handler> = {
   'app-config': appConfig, transcribe, status, pilot, 'template-read': templateRead, 'template-map': templateMap, 'ai-sort': aiSort, 'ai-wording': aiWording, vin, report, 'send-report': sendReport,
-  'ai-key': aiKey, 'admin-pilot-approve': adminPilotApprove, training, 'training-suggest': trainingSuggest, 'training-export': trainingExport, 'tekmetric-webhook': tekmetricWebhook, 'tekmetric-import': tekmetricImport, 'tekmetric-export': tekmetricExport, 'vkng-sync': vkngSync,
+  'ai-key': aiKey, 'admin-pilot-approve': adminPilotApprove, training, 'training-suggest': trainingSuggest, 'training-export': trainingExport, 'tekmetric-webhook': tekmetricWebhook, 'tekmetric-import': tekmetricImport, 'tekmetric-export': tekmetricExport, 'vkng-sync': vkngSync, 'vkng-history': vkngHistory,
 };
 
 /**

@@ -18,11 +18,46 @@ export function parseVkngComponentMap(raw: string | undefined): Record<string, s
   let parsed: unknown;
   try { parsed = JSON.parse(raw); } catch { throw new Error('VKNG_COMPONENT_MAP_JSON must be valid JSON'); }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    throw new Error('VKNG_COMPONENT_MAP_JSON must be an object mapping Wrynch class names to VKNG component external IDs');
+    throw new Error('VKNG_COMPONENT_MAP_JSON must be a mapping object or a versioned registry');
   }
-  const entries = Object.entries(parsed as Record<string, unknown>);
+  const record = parsed as Record<string, unknown>;
+  // Versioned registry format is preferred. Only explicitly approved rows become active.
+  if ('approvedMappings' in record || 'registryVersion' in record || 'wrynchOntologyVersion' in record) {
+    if (typeof record.registryVersion !== 'string' || !record.registryVersion.trim()
+      || typeof record.wrynchOntologyVersion !== 'string' || !record.wrynchOntologyVersion.trim()
+      || !Array.isArray(record.approvedMappings)) {
+      throw new Error('Versioned VKNG registry requires registryVersion, wrynchOntologyVersion, and approvedMappings');
+    }
+    if (record.status !== 'approved' && record.status !== 'review_required') {
+      throw new Error('Versioned VKNG registry status must be approved or review_required');
+    }
+    if (record.status === 'review_required') return {};
+    const out: Record<string, string> = {};
+    const seenIds = new Set<number>();
+    const seenNames = new Set<string>();
+    for (const item of record.approvedMappings) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        throw new Error('Each approved VKNG mapping must be an object');
+      }
+      const mapping = item as Record<string, unknown>;
+      if (mapping.status !== 'approved' || mapping.wrynchOntologyVersion !== record.wrynchOntologyVersion
+        || !Number.isInteger(mapping.wrynchClassId) || (mapping.wrynchClassId as number) < 0
+        || typeof mapping.wrynchClassName !== 'string' || !mapping.wrynchClassName.trim()
+        || typeof mapping.canonicalComponentId !== 'string' || !mapping.canonicalComponentId.trim()) {
+        throw new Error('Approved VKNG mappings must match the registry ontology version and contain valid class and canonical IDs');
+      }
+      const className = mapping.wrynchClassName.trim();
+      const classId = mapping.wrynchClassId as number;
+      if (seenIds.has(classId) || seenNames.has(className)) throw new Error('VKNG registry contains duplicate Wrynch class IDs or names');
+      seenIds.add(classId);
+      seenNames.add(className);
+      out[className] = mapping.canonicalComponentId.trim();
+    }
+    return out;
+  }
+  // Backward compatibility for the existing deployment environment shape.
   const out: Record<string, string> = {};
-  for (const [key, value] of entries) {
+  for (const [key, value] of Object.entries(record)) {
     if (!key.trim() || typeof value !== 'string' || !value.trim()) {
       throw new Error('VKNG component mappings must contain non-empty string keys and values');
     }
