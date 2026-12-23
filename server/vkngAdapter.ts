@@ -28,6 +28,10 @@ export function parseVkngComponentMap(raw: string | undefined): Record<string, s
       || !Array.isArray(record.approvedMappings)) {
       throw new Error('Versioned VKNG registry requires registryVersion, wrynchOntologyVersion, and approvedMappings');
     }
+    if (record.status !== 'approved' && record.status !== 'review_required') {
+      throw new Error('Versioned VKNG registry status must be approved or review_required');
+    }
+    if (record.status === 'review_required') return {};
     const out: Record<string, string> = {};
     const seenIds = new Set<number>();
     const seenNames = new Set<string>();
