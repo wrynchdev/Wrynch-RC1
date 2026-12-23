@@ -81,3 +81,5 @@ The code and migration review above is static. Typecheck, unit tests, seed valid
 - Added parser tests for approved-only activation, ontology-version matching, empty registries, and duplicate rejection.
 
 The existing flat JSON mapping remains accepted for deployment compatibility. It should be migrated to the versioned envelope after the actual VKNG catalog has been audited. No mappings have been activated by this change.
+
+The versioned registry also has an envelope-level activation gate: `status: review_required` returns an empty active map even if rows are present. The envelope must be explicitly marked `status: approved` before approved rows can be activated. The committed v1.3 registry remains `review_required` with no active mappings.
