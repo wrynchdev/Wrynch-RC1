@@ -14,12 +14,14 @@ test('versioned component registry activates only explicitly approved, version-m
   const registry = {
     registryVersion: '1.0.0',
     wrynchOntologyVersion: '1.3.0',
+    status: 'approved',
     approvedMappings: [
       { status: 'approved', wrynchOntologyVersion: '1.3.0', wrynchClassId: 4, wrynchClassName: 'tire', canonicalComponentId: 'vkng:tire' },
     ],
   };
   assert.deepEqual(parseVkngComponentMap(JSON.stringify(registry)), { tire: 'vkng:tire' });
   assert.deepEqual(parseVkngComponentMap(JSON.stringify({ ...registry, approvedMappings: [] })), {});
+  assert.deepEqual(parseVkngComponentMap(JSON.stringify({ ...registry, status: 'review_required' })), {});
   assert.throws(() => parseVkngComponentMap(JSON.stringify({
     ...registry,
     approvedMappings: [{ ...registry.approvedMappings[0], status: 'candidate_requires_review' }],
