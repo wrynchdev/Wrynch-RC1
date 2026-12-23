@@ -1,0 +1,74 @@
+# Phase 2 — Unified Application Integration Boundary
+
+Status: implementation review / design gate  
+Branch: `unified-wrynch-vkng`  
+Date: 2026-12-22
+
+## Decision
+
+Wrynch is the single technician, advisor, shop, and customer-facing application. VKNG is the vehicle-intelligence domain and API capability used by Wrynch; it does not require a second user-facing application or a second sign-in experience.
+
+The current branch embeds VKNG's pure TypeScript domain and ontology assets inside Wrynch while preserving the existing server-to-server VKNG integration boundary. This is the lowest-risk path to a unified product surface without merging databases or weakening the existing tenant boundary.
+
+## Existing runtime integration discovered
+
+The current Wrynch server implementation already has a guarded sync path:
+
+1. The caller supplies an inspection ID and a Wrynch access token.
+2. Wrynch loads the inspection through `get_inspection` as that user. The database enforces shop access.
+3. Wrynch obtains the shop ID and inspection status through an authenticated RPC.
+4. Only submitted/sent inspections are eligible.
+5. The server reads VKNG credentials and the component crosswalk from server environment variables. No VKNG service credential is sent to the browser.
+6. Wrynch projects finalized inspection results and technician-reviewed findings into observations.
+7. The VKNG server adapter sends tenant-scoped RPC requests using the VKNG service credential.
+8. VKNG's RPCs verify that the canonical vehicle is linked to the supplied tenant before writing observations or returning history.
+
+The customer-report send path treats VKNG synchronization as best-effort: a VKNG outage does not block report delivery. A separate authenticated `/api/vkng-sync` endpoint supports retry.
+
+## Security and data-integrity findings
+
+- Wrynch derives tenant identity from an inspection the signed-in user can access; the client cannot choose a tenant ID for the sync route.
+- Wrynch's VKNG service key is server-only.
+- VKNG's Wrynch link and observation tables enable RLS and revoke direct access from `anon` and `authenticated`.
+- VKNG integration RPCs revoke execute from `public`, `anon`, and `authenticated`, then grant execute to `service_role`.
+- Vehicle resolution is tenant/Wrynch-vehicle scoped. VIN mismatch or ambiguous identity returns a conflict rather than silently rebinding.
+- Observation writes require a vehicle link for the same tenant, a configured canonical component, and confirmed review status.
+- History reads require a matching tenant/vehicle link and filter by tenant, vehicle, component, and confirmed status.
+- The Wrynch integration is idempotent by tenant plus Wrynch observation ID.
+
+These checks are useful safeguards, but they do not replace a full adversarial test of the deployed RPCs and policies.
+
+## Important gap: ontology coverage is not yet activation-ready
+
+The branch contains a candidate mapping seed for all 282 Wrynch ontology classes. It is explicitly non-authoritative and must not be used as a production mapping automatically.
+
+VKNG's currently inspected component-catalog migration seeds only a small subset of the Wrynch ontology concepts. Therefore:
+
+- Do not assume all 282 candidate classes exist in the VKNG canonical catalog.
+- Do not generate production mappings by matching labels or numeric IDs.
+- Keep unmapped classes unresolved and omit their observations from VKNG sync.
+- Review component semantics, class identity, fluid-vs-component typing, and position rules before enabling each mapping.
+- Version the approved crosswalk against the exact Wrynch ontology version and VKNG catalog version.
+- Add a deployment-time validator that confirms every approved mapping resolves to exactly one canonical VKNG node.
+
+## Phase 2 implementation sequence
+
+1. **Canonical mapping registry** — replace the unversioned environment-only mapping with a reviewed, versioned registry. Keep secrets in environment variables; keep approved public ontology identifiers in source-controlled data.
+2. **Catalog parity validator** — compare the approved Wrynch-to-VKNG crosswalk against the live VKNG catalog and fail closed for missing or duplicate targets.
+3. **History read path** — expose component history through an authenticated Wrynch server route. Derive tenant and vehicle from a Wrynch-authorized inspection/vehicle context; never accept arbitrary tenant IDs from the browser.
+4. **Review and evidence policy** — preserve technician confirmation as the authority gate. Keep AI proposals, rejected findings, and unconfirmed media out of customer-facing history.
+5. **Fast Lane integration** — show only concise component-history context inline; put deeper provenance, diagnostic reasoning, fitment, and AI assistance behind an intentional expand/action so inspection speed is not reduced.
+6. **Regression and isolation tests** — cover cross-tenant and cross-vehicle access, VIN conflict, missing mappings, duplicate sync, partial batch failure, history ordering, and report-send behavior during VKNG outage.
+
+## Explicitly out of scope for this phase
+
+- No VKNG SQL migration is copied into or applied to Wrynch.
+- No Wrynch or VKNG production database is modified.
+- No candidate mapping is activated.
+- No service key is exposed to client code.
+- No separate VKNG UI or login is introduced.
+- No production deployment is performed.
+
+## Verification still required
+
+The code and migration review above is static. Typecheck, unit tests, seed validation, build, live RPC permission checks, RLS tests, and a staging sync rehearsal remain required before this branch can be marked ready to merge.
