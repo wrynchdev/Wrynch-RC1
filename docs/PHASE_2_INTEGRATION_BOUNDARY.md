@@ -71,7 +71,7 @@ VKNG's currently inspected component-catalog migration seeds only a small subset
 
 ## Verification still required
 
-The code and migration review above is static. Typecheck, unit tests, seed validation, build, live RPC permission checks, RLS tests, and a staging sync rehearsal remain required before this branch can be marked ready to merge.
+The code and migration review above is static. GitHub Actions has passed typecheck, the automated unit/integration test suite, database-rule checks, and the production build on the current branch. The seed validator, live RPC permission checks, VKNG RLS tests, and a staging sync rehearsal remain required before this branch can be marked ready to merge.
 
 ## Phase 2 implementation added to this branch
 
