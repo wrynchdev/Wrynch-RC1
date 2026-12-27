@@ -18,7 +18,7 @@ export function parseVkngComponentMap(raw: string | undefined): Record<string, s
   let parsed: unknown;
   try { parsed = JSON.parse(raw); } catch { throw new Error('VKNG_COMPONENT_MAP_JSON must be valid JSON'); }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    throw new Error('VKNG_COMPONENT_MAP_JSON must be a mapping object or a versioned registry');
+    throw new Error('VKNG_COMPONENT_MAP_JSON must be an object (mapping object or versioned registry)');
   }
   const record = parsed as Record<string, unknown>;
   // Versioned registry format is preferred. Only explicitly approved rows become active.
