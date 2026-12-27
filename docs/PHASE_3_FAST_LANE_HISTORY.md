@@ -24,5 +24,5 @@ The source-controlled Wrynch-to-VKNG registry remains `review_required` with no 
 ## Verification status
 
 - UI implementation committed to `unified-wrynch-vkng`.
-- Automated typecheck, test suite, and production build have not yet run in this environment.
+- GitHub Actions passed TypeScript typechecking, the automated test suite, database-rule checks, and the production build on the current branch. The connected-app browser test was still running at the last status check.
 - No database migration, production deployment, or production data change was performed.
