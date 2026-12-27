@@ -1080,10 +1080,8 @@ function VkngComponentHistory({ inspectionId, className }: { inspectionId: strin
   const [resolution, setResolution] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const show = async () => {
-    const next = !open;
-    setOpen(next);
-    if (!next || loaded || loading) return;
+  const load = async () => {
+    if (loaded || loading) return;
     setLoading(true);
     setError(null);
     try {
@@ -1097,16 +1095,21 @@ function VkngComponentHistory({ inspectionId, className }: { inspectionId: strin
       setLoading(false);
     }
   };
+  const show = () => {
+    const next = !open;
+    setOpen(next);
+    if (next) void load();
+  };
 
   return (
     <section className="card pad stack" style={{ gap: 8 }}>
-      <button className="row between" type="button" aria-expanded={open} onClick={() => void show()}
+      <button className="row between" type="button" aria-expanded={open} onClick={show}
         style={{ border: 0, background: 'transparent', color: 'inherit', padding: 0, textAlign: 'left', cursor: 'pointer', width: '100%' }}>
         <span><strong>VKNG component history</strong><span className="small muted" style={{ display: 'block' }}>Prior confirmed findings and inspection evidence</span></span>
-        <span className="small muted">{open ? 'Hide' : 'View'} <Icon name={open ? 'up' : 'down'} size={15} /></span>
+        <span className="small muted">{open ? 'Hide' : 'View'}</span>
       </button>
       {open && loading && <p className="small muted" role="status">Loading component history…</p>}
-      {open && error && <div className="small" role="alert"><span className="muted">{error}</span> <button className="linkbtn" onClick={() => { setLoaded(false); void show(); }}>Retry</button></div>}
+      {open && error && <div className="small" role="alert"><span className="muted">{error}</span> <button className="linkbtn" onClick={() => { setLoaded(false); setError(null); void load(); }}>Retry</button></div>}
       {open && loaded && resolution !== 'resolved' && (
         <p className="small muted">{resolution === 'unmapped' ? 'This component has not been approved in the Wrynch–VKNG component crosswalk yet.' : resolution === 'insufficient_evidence' ? 'The vehicle could not be matched confidently to VKNG history.' : resolution === 'conflicted' ? 'Vehicle identity needs review before VKNG history can be shown.' : 'VKNG history is not available for this vehicle.'}</p>
       )}
@@ -1117,7 +1120,7 @@ function VkngComponentHistory({ inspectionId, className }: { inspectionId: strin
             <div className="item" key={item.id}>
               <div className="grow">
                 <div className="t">{new Date(item.observedAt).toLocaleDateString()}</div>
-                <div className="d">{item.summary}{item.position ? ` · ${item.position.replace(/_/g, ' ')}` : ''}</div>
+                <div className="d">{item.summary}{item.component.position ? ` · ${item.component.position.replace(/_/g, ' ')}` : ''}</div>
                 <div className="small muted">{item.evidence.length} evidence {item.evidence.length === 1 ? 'item' : 'items'} · {item.reviewStatus}</div>
               </div>
               {item.rating && <StateChip state={item.rating} />}
