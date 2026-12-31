@@ -7,7 +7,7 @@
 
 ## Executive finding
 
-The repositories contain complementary foundations. Wrynch-RC1 is the mature user-facing application and should remain the canonical application repository. VKNG contains a useful application-independent TypeScript domain package and ontology assets. The right redevelopment is a modular-monolith consolidation: embed VKNG domain capabilities inside the Wrynch application while preserving a clean internal package boundary.
+The repositories contain complementary foundations. Wrynch-RC1 is the mature user-facing application and should remain the canonical application repository. VKNG contains a useful application-independent TypeScript domain package and ontology assets. **Architecture decision (supersedes the initial recommendation in this audit):** Wrynch and VKNG remain separate deployable systems. Wrynch is the single user-facing application; VKNG remains the independent vehicle-intelligence service and data authority, consumed through a server-to-server API. The TypeScript domain snapshot copied into Wrynch is not a second authoritative VKNG runtime and must not become a competing source of truth.
 
 Do not rebuild Wrynch's existing inspection workflows from scratch. Do not merge the two Supabase schemas blindly. Do not delete or archive either source repository during consolidation.
 
