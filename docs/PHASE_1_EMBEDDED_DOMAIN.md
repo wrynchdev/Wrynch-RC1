@@ -5,7 +5,7 @@
 
 ## Implemented in this branch
 
-VKNG's application-independent TypeScript domain modules have been copied into `src/vkng/domain/`:
+A snapshot of VKNG's application-independent TypeScript domain modules has been copied into `src/vkng/domain/` for local contract/adapter work and isolated tests:
 
 - Vocabulary and core state types
 - Assertion, fitment, and vocabulary validation
@@ -37,7 +37,7 @@ The VKNG JSON-LD context and JSON Schema are preserved under `src/vkng/ontology/
 
 - No production database schema or migration was copied or applied.
 - No existing Wrynch component IDs, inspection rows, photos, findings, or history were rewritten.
-- No separate VKNG service/API or second login was introduced.
+- No separate VKNG user-facing application or second login was introduced. The agreed architecture retains VKNG as an independent backend service/API.
 - No UI route has been switched to use VKNG yet.
 - No production deployment was triggered.
 
@@ -52,7 +52,7 @@ The repository's configured typecheck, unit tests, and production build have not
 1. Run Wrynch typecheck, tests, and build against this branch.
 2. Fix any module/compiler incompatibilities before wiring UI.
 3. Review and approve the 282 candidate component-class mappings against the VKNG semantic catalog; do not activate candidate IDs by matching display labels alone.
-4. Add persistence adapters behind Wrynch's existing authorized server/database boundary.
-5. Add tenant-safe component timeline queries that merge confirmed inspection/repair events with VKNG state history.
+4. Keep VKNG persistence and canonical domain authority in the independent VKNG service; expose required operations through its server-to-server API. Wrynch remains a thin authorized consumer.
+5. Add tenant-safe API-backed component timeline queries that merge confirmed Wrynch inspection/repair events with VKNG state history.
 6. Connect Fast Lane and advisor component history to the adapter, preserving Wrynch review gates.
 7. Design and rehearse a reversible migration only after mapping coverage and RLS tests are complete.
