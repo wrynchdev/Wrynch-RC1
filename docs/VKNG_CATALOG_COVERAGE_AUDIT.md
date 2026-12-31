@@ -19,7 +19,7 @@ The Wrynch candidate seed contains 282 classes. Across the checked-in VKNG migra
 | `brake_fluid` | `brake_fluid` | `component` |
 | `automatic_transmission_fluid` | `automatic_transmission_fluid` | `component` |
 
-Repository-defined coverage is therefore **7 of 282 candidate classes**. The other **275 classes have no corresponding component insert in the reviewed migration set**. This is source-repository evidence, not a live database catalog query.
+Repository-defined coverage is therefore **7 of 282 candidate classes**. The other **275 classes have no corresponding component insert in the reviewed migration set**. This is source-repository evidence, not a live database catalog query. On 2026-12-31, the connected Supabase projects named `VKNG` and `Wrynch-RC1` both reported status `INACTIVE`, so the live VKNG catalog and migration history could not be queried. They were not resumed or modified.
 
 ## Integration implications
 
