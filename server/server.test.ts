@@ -914,7 +914,10 @@ test('VKNG history derives tenant and vehicle identity from the authorized inspe
   assert.equal(historyArgs.p_tenant_id, 'authorized-shop');
   assert.equal(historyArgs.p_vehicle_id, 'canonical-vehicle-from-server');
   assert.equal(historyArgs.p_component_external_id, 'canonical-tire-node');
-  assert.ok(calls.every((c) => c.auth !== 'Bearer vkng-server-secret'), 'VKNG credential is not sent as a user bearer token');
+  const wrynchCalls = calls.filter((c) => c.url.startsWith('https://db.test/'));
+  const vkngCalls = calls.filter((c) => c.url.startsWith('https://vkng.test/'));
+  assert.ok(wrynchCalls.length >= 2 && wrynchCalls.every((c) => c.auth === 'Bearer user-jwt'), 'Wrynch data calls retain the signed-in user token');
+  assert.ok(vkngCalls.length >= 2 && vkngCalls.every((c) => c.auth === 'Bearer vkng-server-secret'), 'VKNG calls use only the server-side VKNG credential');
 });
 
 test('VKNG history returns unmapped without resolving a vehicle or querying VKNG', async () => {
