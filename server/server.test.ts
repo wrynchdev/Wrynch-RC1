@@ -913,7 +913,7 @@ test('VKNG history derives tenant and vehicle identity from the authorized inspe
   const historyArgs = historyCall.body as Record<string, unknown>;
   assert.equal(historyArgs.p_tenant_id, 'authorized-shop');
   assert.equal(historyArgs.p_vehicle_id, 'canonical-vehicle-from-server');
-  assert.equal(historyArgs.p_component_id, 'canonical-tire-node');
+  assert.equal(historyArgs.p_component_external_id, 'canonical-tire-node');
   assert.ok(calls.every((c) => c.auth !== 'Bearer vkng-server-secret'), 'VKNG credential is not sent as a user bearer token');
 });
 
