@@ -6,13 +6,13 @@ Date: 2026-12-22
 
 ## Decision
 
-Wrynch is the single technician, advisor, shop, and customer-facing application. VKNG is the vehicle-intelligence domain and API capability used by Wrynch; it does not require a second user-facing application or a second sign-in experience.
+Wrynch is the single technician, advisor, shop, and customer-facing application. VKNG remains an independent vehicle-intelligence service with its own canonical domain, data, and deployment lifecycle. Wrynch consumes VKNG through a server-to-server API; there is no separate VKNG user-facing application or second sign-in experience.
 
-The current branch embeds VKNG's pure TypeScript domain and ontology assets inside Wrynch while preserving the existing server-to-server VKNG integration boundary. This is the lowest-risk path to a unified product surface without merging databases or weakening the existing tenant boundary.
+The Wrynch branch contains a source snapshot of selected VKNG TypeScript domain modules for adapter/contract work and tests. That snapshot is not the authoritative VKNG runtime and must not become a competing intelligence engine or persistence layer. Canonical vehicle intelligence and state remain owned by VKNG. Wrynch owns user experience, inspection records, authorization of its users, and the translation of authorized inspection context into API requests. The systems retain separate databases and release lifecycles.
 
 ## Existing runtime integration discovered
 
-The current Wrynch server implementation already has a guarded sync path:
+The current Wrynch server implementation already has a guarded server-to-server VKNG integration path (using VKNG's Supabase RPC surface as the current API transport):
 
 1. The caller supplies an inspection ID and a Wrynch access token.
 2. Wrynch loads the inspection through `get_inspection` as that user. The database enforces shop access.
@@ -40,7 +40,7 @@ These checks are useful safeguards, but they do not replace a full adversarial t
 
 ## Important gap: ontology coverage is not yet activation-ready
 
-The branch contains a candidate mapping seed for all 282 Wrynch ontology classes. It is explicitly non-authoritative and must not be used as a production mapping automatically.
+The branch contains a candidate mapping seed for all 282 Wrynch ontology classes. It is explicitly non-authoritative and must not be used as a production mapping automatically. Wrynch's local copy of selected VKNG domain modules is a development/contract snapshot only; the live VKNG service remains authoritative.
 
 VKNG's currently inspected component-catalog migration seeds only a small subset of the Wrynch ontology concepts. Therefore:
 
@@ -71,7 +71,7 @@ VKNG's currently inspected component-catalog migration seeds only a small subset
 
 ## Verification still required
 
-The code and migration review above is static. GitHub Actions has passed typecheck, the automated unit/integration test suite, database-rule checks, and the production build on the current branch. The seed validator, live RPC permission checks, VKNG RLS tests, and a staging sync rehearsal remain required before this branch can be marked ready to merge.
+GitHub Actions has passed typecheck, the automated unit/integration test suite, database-rule checks, the production build, and the connected-app browser test on the current branch. The iOS workflow is still being verified. The seed validator, live RPC permission checks, VKNG RLS tests, and a staging sync rehearsal remain required before this branch can be marked ready to merge.
 
 ## Phase 2 implementation added to this branch
 
