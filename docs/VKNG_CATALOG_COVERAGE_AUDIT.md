@@ -82,3 +82,8 @@ The seven existing entries previously identified in migration 0005 are present i
 The four existing fluid candidates that were directly checked (`engine_oil`, `engine_coolant`, `brake_fluid`, and `automatic_transmission_fluid`) are stored as node type `component`, while the Wrynch candidate seed proposes node type `fluid` for fluid-category classes. Exact external-ID existence does not resolve this domain-type mismatch. The missing six fluid concepts also require an explicit decision on whether they should be represented as `fluid` nodes or inspection-addressable `component` nodes.
 
 The mapping registry remains `review_required` with zero approved mappings. No mapping was activated, no database writes or migrations were performed, and no production deployment was made. Next engineering step: build a machine-checkable parity report and semantic review queue, then resolve fluid modelling and `vin_stamping` before any mapping approval.
+
+
+### RPC security boundary check
+
+The three inspected Wrynch integration functions are marked `SECURITY DEFINER` and have a fixed `search_path` of `pg_catalog, public`. Their EXECUTE privileges are restricted to `service_role`: `anon` and `authenticated` have no EXECUTE privilege on the four checked Wrynch RPCs (history, single observation, batch observations, and vehicle resolution). This matches the intended server-to-server boundary, provided the Wrynch service credential remains server-only. Do not broaden these grants. Because the functions are privileged, future changes must retain tenant/vehicle ownership checks and receive an adversarial cross-tenant test before release.
