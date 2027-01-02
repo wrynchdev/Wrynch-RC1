@@ -2,7 +2,7 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildMappedPoint, candidatesFor, explainAiError, resetAiState, validateAnalysis } from './ai';
 import { mapVpic } from './vin';
-import { adminPilotApprove, aiSort, aiWording, appRoot, pilot, report, sendReport, status, tekmetricExport, tekmetricImport, tekmetricWebhook, templateMap, templateRead } from './routes';
+import { adminPilotApprove, aiSort, aiWording, appRoot, pilot, report, sendReport, status, tekmetricExport, tekmetricImport, tekmetricWebhook, templateMap, templateRead, vkngHistory } from './routes';
 import { resetTekmetricToken, roIdFromWebhook, toImport } from './tekmetric';
 import { aiKey, apiRouter, ROUTES, transcribe, training, trainingExport, trainingSuggest } from './routes';
 import { readFileSync } from 'node:fs';
@@ -872,4 +872,65 @@ test('every route is served through the single router, with its query and body i
   // POST bodies reach the route: a pilot application with no fields is refused by the route itself (400), not lost.
   const r = await apiRouter(new Request('https://app.test/api/router?route=pilot', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }));
   assert.equal(r.status, 400);
+});
+
+
+// ---------------------------------------------------------------- VKNG component history: authorization and tenant isolation
+
+test('VKNG history requires an authenticated user before reading inspection data', async () => {
+  const r = await vkngHistory(new Request('https://app.test/api/vkng-history', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ inspectionId: 'i-4r-now', className: 'tire' }),
+  }));
+  assert.equal(r.status, 401);
+  assert.equal(calls.length, 0, 'no inspection or VKNG lookup occurs without authentication');
+});
+
+test('VKNG history derives tenant and vehicle identity from the authorized inspection, not client fields', async () => {
+  process.env.VKNG_SUPABASE_URL = 'https://vkng.test';
+  process.env.VKNG_SUPABASE_SERVICE_ROLE_KEY = 'vkng-server-secret';
+  process.env.VKNG_COMPONENT_MAP_JSON = JSON.stringify({ tire: 'canonical-tire-node' });
+  respond = (url) => {
+    if (url.endsWith('/get_inspection')) return bundle();
+    if (url.endsWith('/tekmetric_export_info')) return { shopId: 'authorized-shop', status: 'in_progress' };
+    if (url.endsWith('/vkng_resolve_wrynch_vehicle')) return { canonicalVehicleId: 'canonical-vehicle-from-server', resolution: 'resolved' };
+    if (url.endsWith('/vkng_get_wrynch_component_history')) return [{ id: 'history-1', summary: 'Tire replaced' }];
+    return null;
+  };
+  const r = await vkngHistory(post('vkng-history', {
+    inspectionId: 'i-4r-now', className: 'tire',
+    tenantId: 'attacker-shop', vehicleId: 'attacker-vehicle', canonicalVehicleId: 'attacker-canonical',
+  }));
+  assert.equal(r.status, 200);
+  const out = await r.json();
+  assert.equal(out.resolution, 'resolved');
+  assert.equal(out.history[0].id, 'history-1');
+  const resolveCall = calls.find((c) => c.url.endsWith('/vkng_resolve_wrynch_vehicle'))!;
+  const resolveArgs = resolveCall.body as Record<string, unknown>;
+  assert.equal(resolveArgs.p_tenant_id, 'authorized-shop');
+  assert.equal(resolveArgs.p_wrynch_vehicle_id, runner.id);
+  assert.equal(resolveArgs.p_vin, runner.vin);
+  const historyCall = calls.find((c) => c.url.endsWith('/vkng_get_wrynch_component_history'))!;
+  const historyArgs = historyCall.body as Record<string, unknown>;
+  assert.equal(historyArgs.p_tenant_id, 'authorized-shop');
+  assert.equal(historyArgs.p_vehicle_id, 'canonical-vehicle-from-server');
+  assert.equal(historyArgs.p_component_external_id, 'canonical-tire-node');
+  const wrynchCalls = calls.filter((c) => c.url.startsWith('https://db.test/'));
+  const vkngCalls = calls.filter((c) => c.url.startsWith('https://vkng.test/'));
+  assert.ok(wrynchCalls.length >= 2 && wrynchCalls.every((c) => c.auth === 'Bearer user-jwt'), 'Wrynch data calls retain the signed-in user token');
+  assert.ok(vkngCalls.length >= 2 && vkngCalls.every((c) => c.auth === 'Bearer vkng-server-secret'), 'VKNG calls use only the server-side VKNG credential');
+});
+
+test('VKNG history returns unmapped without resolving a vehicle or querying VKNG', async () => {
+  process.env.VKNG_SUPABASE_URL = 'https://vkng.test';
+  process.env.VKNG_SUPABASE_SERVICE_ROLE_KEY = 'vkng-server-secret';
+  process.env.VKNG_COMPONENT_MAP_JSON = JSON.stringify({ brake_pad: 'canonical-brake-pad-node' });
+  respond = (url) => {
+    if (url.endsWith('/get_inspection')) return bundle();
+    if (url.endsWith('/tekmetric_export_info')) return { shopId: 'authorized-shop', status: 'in_progress' };
+    return null;
+  };
+  const r = await vkngHistory(post('vkng-history', { inspectionId: 'i-4r-now', className: 'tire' }));
+  assert.equal(r.status, 200);
+  assert.deepEqual(await r.json(), { history: [], resolution: 'unmapped' });
+  assert.ok(!calls.some((c) => c.url.startsWith('https://vkng.test/')), 'no VKNG request for an unmapped class');
 });

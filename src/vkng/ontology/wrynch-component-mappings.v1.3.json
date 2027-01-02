@@ -1,0 +1,12 @@
+{
+  "registryVersion": "1.0.0",
+  "wrynchOntologyVersion": "1.3.0",
+  "vkngCatalogVersion": "unverified",
+  "status": "review_required",
+  "approvedMappings": [],
+  "notes": [
+    "No candidate mapping is active until its canonical VKNG node is verified in the target catalog.",
+    "Copy only reviewed rows with status approved into VKNG_COMPONENT_MAP_JSON using this versioned envelope.",
+    "Candidate seed entries are not production mappings."
+  ]
+}

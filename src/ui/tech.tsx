@@ -8,6 +8,8 @@ import type { CompKey, Finding, Inspection, Media, NotInspectedReason, Rating, S
 import { SEVERITIES, SIDE_UNSURE_CONFIDENCE } from '../domain/types';
 import { actions, isLive, jobList, photoSrc, templateList, templateSwitchable, toast, useStore } from '../state/store';
 import { pointFindingLines } from '../domain/noteDraft';
+import { fn } from '../state/remote';
+import type { VkngObservation } from '../domain/vkngIntegration';
 import { CORNER_LABEL, CORNER_SHORT, CORNERS, type Corner } from '../domain/corner';
 import { CameraSheet } from './camera';
 import { inspectionSteps, nextUnfinished, visibleSections } from '../domain/progress';
@@ -785,6 +787,8 @@ export function ComponentView({ id, compKeyEnc, pointId }: { id: string; compKey
           {status && <span className="small muted">{REASON_LABEL[status.reason]}</span>}
         </div>
 
+        <VkngComponentHistory inspectionId={id} className={c.name} />
+
         {pending.map((f) => <AiFindingCard key={f.id} insp={insp} f={f} locked={locked} />)}
 
         {okObs.length > 0 && (
@@ -1064,6 +1068,67 @@ export function Finish({ id }: { id: string }) {
         ) : <a className="btn primary block" href={`#/advisor/${id}`}>Open advisor view</a>}
       </div>
     </div>
+  );
+}
+
+/** On-demand VKNG history: closed by default so it never interrupts the inspection flow. */
+function VkngComponentHistory({ inspectionId, className }: { inspectionId: string; className: string }) {
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [history, setHistory] = useState<VkngObservation[]>([]);
+  const [resolution, setResolution] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = async () => {
+    if (loaded || loading) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await fn<{ history: VkngObservation[]; resolution: string }>('vkng-history', { inspectionId, className });
+      setHistory(Array.isArray(result.history) ? result.history : []);
+      setResolution(result.resolution ?? 'unknown');
+      setLoaded(true);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Component history is unavailable right now.');
+    } finally {
+      setLoading(false);
+    }
+  };
+  const show = () => {
+    const next = !open;
+    setOpen(next);
+    if (next) void load();
+  };
+
+  return (
+    <section className="card pad stack" style={{ gap: 8 }}>
+      <button className="row between" type="button" aria-expanded={open} onClick={show}
+        style={{ border: 0, background: 'transparent', color: 'inherit', padding: 0, textAlign: 'left', cursor: 'pointer', width: '100%' }}>
+        <span><strong>VKNG component history</strong><span className="small muted" style={{ display: 'block' }}>Prior confirmed findings and inspection evidence</span></span>
+        <span className="small muted">{open ? 'Hide' : 'View'}</span>
+      </button>
+      {open && loading && <p className="small muted" role="status">Loading component history…</p>}
+      {open && error && <div className="small" role="alert"><span className="muted">{error}</span> <button className="linkbtn" onClick={() => { setLoaded(false); setError(null); void load(); }}>Retry</button></div>}
+      {open && loaded && resolution !== 'resolved' && (
+        <p className="small muted">{resolution === 'unmapped' ? 'This component has not been approved in the Wrynch–VKNG component crosswalk yet.' : resolution === 'insufficient_evidence' ? 'The vehicle could not be matched confidently to VKNG history.' : resolution === 'conflicted' ? 'Vehicle identity needs review before VKNG history can be shown.' : 'VKNG history is not available for this vehicle.'}</p>
+      )}
+      {open && loaded && resolution === 'resolved' && history.length === 0 && <p className="small muted">No prior confirmed VKNG observations for this component.</p>}
+      {open && loaded && resolution === 'resolved' && history.length > 0 && (
+        <div className="list">
+          {history.map((item) => (
+            <div className="item" key={item.id}>
+              <div className="grow">
+                <div className="t">{new Date(item.observedAt).toLocaleDateString()}</div>
+                <div className="d">{item.summary}{item.component.position ? ` · ${item.component.position.replace(/_/g, ' ')}` : ''}</div>
+                <div className="small muted">{item.evidence.length} evidence {item.evidence.length === 1 ? 'item' : 'items'} · {item.reviewStatus}</div>
+              </div>
+              {item.rating && <StateChip state={item.rating} />}
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 

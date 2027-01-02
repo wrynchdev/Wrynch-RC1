@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vkng.wrynch.dev/schema/core.json",
+  "title": "VKNG Core Graph Object",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "type": {"$ref": "#/$defs/nodeType"},
+    "properties": {"type": "object"},
+    "assertions": {"type": "array", "items": {"$ref": "#/$defs/assertion"}}
+  },
+  "$defs": {
+    "nodeType": {
+      "type": "string",
+      "enum": ["vehicle","vehicle_configuration","system","component","part","fitment_rule","modification","maintenance_service","maintenance_record","dtc","symptom","diagnostic_test","repair","inspection","measurement","trip","observation","source","evidence","fluid","specification","failure_mode"]
+    },
+    "predicate": {
+      "type": "string",
+      "enum": ["HAS_COMPONENT","BELONGS_TO_SYSTEM","FITS","COMPATIBLE_WITH","INCOMPATIBLE_WITH","REQUIRES","RECOMMENDS","REPLACES","SUPERSEDES","REPLACED_BY","DEPENDS_ON","CAUSES","SYMPTOM_OF","DIAGNOSED_BY","REPAIRED_BY","MAINTAINED_BY","MODIFIED_BY","INSTALLED_ON","REMOVED_FROM","MEASURED_BY","CONNECTED_TO","CONTROLLED_BY","POWERED_BY","USES_FLUID","USES_PART","HAS_SPECIFICATION","HAS_MEASUREMENT","HAS_HISTORY","HAS_FINDING","HAS_SYMPTOM","HAS_DTC","AFFECTS_FITMENT","OBSERVED_ON"]
+    },
+    "timestamp": {"type": "string", "format": "date-time"},
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["predicate"],
+      "properties": {
+        "predicate": {"$ref": "#/$defs/predicate"},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "source": {"type": "string", "minLength": 1},
+        "evidence": {"type": "string", "minLength": 1},
+        "validFrom": {"$ref": "#/$defs/timestamp"},
+        "validTo": {"$ref": "#/$defs/timestamp"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"required": ["assertions"]},
+      "then": {
+        "properties": {
+          "assertions": {
+            "items": {
+              "allOf": [
+                {
+                  "if": {"required": ["validFrom","validTo"]},
+                  "then": {
+                    "properties": {
+                      "validTo": {"type": "string", "format": "date-time"}
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

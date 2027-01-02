@@ -1,0 +1,4140 @@
+{
+  "schemaVersion": "0.1.0",
+  "status": "candidate_not_authoritative",
+  "source": {
+    "repository": "wrynchdev/Wrynch-RC1",
+    "path": "src/data/ontology.json",
+    "ontologyVersion": "1.3.0",
+    "generatedAt": "2026-12-22"
+  },
+  "canonicalIdConvention": "https://vkng.wrynch.dev/ontology#component/{wrynchClassName}",
+  "rules": [
+    "Wrynch numeric class IDs are retained only as legacy crosswalk keys.",
+    "Canonical identifiers are proposed from stable Wrynch class names; they require semantic review before activation.",
+    "Vehicle position remains a separate instance attribute and is not encoded in the component-class identifier.",
+    "The fluids category is proposed as VKNG node type fluid; all other classes are provisionally proposed as component.",
+    "Wrynch-only inspection checks, findings, photo instructions, and rating behavior are intentionally excluded."
+  ],
+  "classes": [
+    {
+      "wrynchClassId": 0,
+      "wrynchClassName": "vehicle_exterior",
+      "label": "Vehicle exterior",
+      "category": "identity_context",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/vehicle_exterior",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 1,
+      "wrynchClassName": "vin_label",
+      "label": "Vin label",
+      "category": "identity_context",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/vin_label",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 2,
+      "wrynchClassName": "vin_stamping",
+      "label": "Vin stamping",
+      "category": "identity_context",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/vin_stamping",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 3,
+      "wrynchClassName": "tire_placard",
+      "label": "Tire placard",
+      "category": "identity_context",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/tire_placard",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 4,
+      "wrynchClassName": "tire",
+      "label": "Tire",
+      "category": "wheels_tires",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/tire",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 5,
+      "wrynchClassName": "wheel",
+      "label": "Wheel",
+      "category": "wheels_tires",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/wheel",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 6,
+      "wrynchClassName": "instrument_cluster",
+      "label": "Instrument cluster",
+      "category": "controls_context",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/instrument_cluster",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 7,
+      "wrynchClassName": "wiper_blade",
+      "label": "Wiper blade",
+      "category": "controls_context",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/wiper_blade",
+      "positions": [
+        "left_front",
+        "right_front",
+        "rear"
+      ],
+      "positionRule": "required_if_multiple",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 8,
+      "wrynchClassName": "wiper_arm",
+      "label": "Wiper arm",
+      "category": "controls_context",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/wiper_arm",
+      "positions": [
+        "left_front",
+        "right_front",
+        "rear"
+      ],
+      "positionRule": "required_if_multiple",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 9,
+      "wrynchClassName": "hvac_control_panel",
+      "label": "Hvac control panel",
+      "category": "controls_context",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/hvac_control_panel",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 10,
+      "wrynchClassName": "cabin_air_vent",
+      "label": "Cabin air vent",
+      "category": "controls_context",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/cabin_air_vent",
+      "positions": [
+        "left_front",
+        "center",
+        "right_front",
+        "rear"
+      ],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 11,
+      "wrynchClassName": "horn",
+      "label": "Horn",
+      "category": "electrical",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/horn",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 12,
+      "wrynchClassName": "headlamp",
+      "label": "Headlamp",
+      "category": "lighting",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/headlamp",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear",
+        "front",
+        "rear",
+        "center"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 13,
+      "wrynchClassName": "tail_lamp",
+      "label": "Tail lamp",
+      "category": "lighting",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/tail_lamp",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear",
+        "front",
+        "rear",
+        "center"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 14,
+      "wrynchClassName": "turn_signal_lamp",
+      "label": "Turn signal lamp",
+      "category": "lighting",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/turn_signal_lamp",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear",
+        "front",
+        "rear",
+        "center"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 15,
+      "wrynchClassName": "fog_lamp",
+      "label": "Fog lamp",
+      "category": "lighting",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fog_lamp",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear",
+        "front",
+        "rear",
+        "center"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 16,
+      "wrynchClassName": "reverse_lamp",
+      "label": "Reverse lamp",
+      "category": "lighting",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/reverse_lamp",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear",
+        "front",
+        "rear",
+        "center"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 17,
+      "wrynchClassName": "high_mount_brake_lamp",
+      "label": "High mount brake lamp",
+      "category": "lighting",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/high_mount_brake_lamp",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 18,
+      "wrynchClassName": "license_plate_lamp",
+      "label": "License plate lamp",
+      "category": "lighting",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/license_plate_lamp",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 19,
+      "wrynchClassName": "side_marker_lamp",
+      "label": "Side marker lamp",
+      "category": "lighting",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/side_marker_lamp",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear",
+        "front",
+        "rear",
+        "center"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 20,
+      "wrynchClassName": "hood_latch",
+      "label": "Hood latch",
+      "category": "hood_hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/hood_latch",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 21,
+      "wrynchClassName": "hood_striker",
+      "label": "Hood striker",
+      "category": "hood_hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/hood_striker",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 22,
+      "wrynchClassName": "hood_release_cable",
+      "label": "Hood release cable",
+      "category": "hood_hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/hood_release_cable",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 23,
+      "wrynchClassName": "engine_oil_dipstick",
+      "label": "Engine oil dipstick",
+      "category": "engine_oil",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_oil_dipstick",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 24,
+      "wrynchClassName": "engine_oil_fill_cap",
+      "label": "Engine oil fill cap",
+      "category": "engine_oil",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_oil_fill_cap",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 25,
+      "wrynchClassName": "coolant_reservoir",
+      "label": "Coolant reservoir",
+      "category": "cooling",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/coolant_reservoir",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 26,
+      "wrynchClassName": "coolant_pressure_cap",
+      "label": "Coolant pressure cap",
+      "category": "cooling",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/coolant_pressure_cap",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 27,
+      "wrynchClassName": "radiator",
+      "label": "Radiator",
+      "category": "cooling",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/radiator",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 28,
+      "wrynchClassName": "coolant_hose",
+      "label": "Coolant hose",
+      "category": "cooling",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/coolant_hose",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 29,
+      "wrynchClassName": "water_pump",
+      "label": "Water pump",
+      "category": "cooling",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/water_pump",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 30,
+      "wrynchClassName": "thermostat_housing",
+      "label": "Thermostat housing",
+      "category": "cooling",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/thermostat_housing",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 31,
+      "wrynchClassName": "transmission_dipstick",
+      "label": "Transmission dipstick",
+      "category": "transmission",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/transmission_dipstick",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 32,
+      "wrynchClassName": "transmission_fill_plug",
+      "label": "Transmission fill plug",
+      "category": "transmission",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/transmission_fill_plug",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 33,
+      "wrynchClassName": "transmission_pan",
+      "label": "Transmission pan",
+      "category": "transmission",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/transmission_pan",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 34,
+      "wrynchClassName": "transmission_cooler_line",
+      "label": "Transmission cooler line",
+      "category": "transmission",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/transmission_cooler_line",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 35,
+      "wrynchClassName": "power_steering_reservoir",
+      "label": "Power steering reservoir",
+      "category": "power_steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/power_steering_reservoir",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 36,
+      "wrynchClassName": "power_steering_pump",
+      "label": "Power steering pump",
+      "category": "power_steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/power_steering_pump",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 37,
+      "wrynchClassName": "power_steering_hose",
+      "label": "Power steering hose",
+      "category": "power_steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/power_steering_hose",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 38,
+      "wrynchClassName": "brake_fluid_reservoir",
+      "label": "Brake fluid reservoir",
+      "category": "brake_hydraulics",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_fluid_reservoir",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 39,
+      "wrynchClassName": "brake_master_cylinder",
+      "label": "Brake master cylinder",
+      "category": "brake_hydraulics",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_master_cylinder",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 40,
+      "wrynchClassName": "vacuum_hose",
+      "label": "Vacuum hose",
+      "category": "hoses_belts",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/vacuum_hose",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 41,
+      "wrynchClassName": "fuel_hose",
+      "label": "Fuel hose",
+      "category": "hoses_belts",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fuel_hose",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 42,
+      "wrynchClassName": "accessory_drive_belt",
+      "label": "Accessory drive belt",
+      "category": "hoses_belts",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/accessory_drive_belt",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 43,
+      "wrynchClassName": "belt_tensioner",
+      "label": "Belt tensioner",
+      "category": "hoses_belts",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/belt_tensioner",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 44,
+      "wrynchClassName": "idler_pulley",
+      "label": "Idler pulley",
+      "category": "hoses_belts",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/idler_pulley",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 45,
+      "wrynchClassName": "engine_air_filter",
+      "label": "Engine air filter",
+      "category": "air_intake",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_air_filter",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 46,
+      "wrynchClassName": "engine_air_filter_housing",
+      "label": "Engine air filter housing",
+      "category": "air_intake",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_air_filter_housing",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 47,
+      "wrynchClassName": "engine_air_intake_duct",
+      "label": "Engine air intake duct",
+      "category": "air_intake",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_air_intake_duct",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 48,
+      "wrynchClassName": "low_voltage_battery",
+      "label": "Low voltage battery",
+      "category": "battery",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/low_voltage_battery",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 49,
+      "wrynchClassName": "battery_terminal",
+      "label": "Battery terminal",
+      "category": "battery",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/battery_terminal",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 50,
+      "wrynchClassName": "battery_cable",
+      "label": "Battery cable",
+      "category": "battery",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/battery_cable",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 51,
+      "wrynchClassName": "battery_hold_down",
+      "label": "Battery hold down",
+      "category": "battery",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/battery_hold_down",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 52,
+      "wrynchClassName": "timing_belt",
+      "label": "Timing belt",
+      "category": "timing",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/timing_belt",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 53,
+      "wrynchClassName": "timing_chain",
+      "label": "Timing chain",
+      "category": "timing",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/timing_chain",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 54,
+      "wrynchClassName": "timing_cover",
+      "label": "Timing cover",
+      "category": "timing",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/timing_cover",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 55,
+      "wrynchClassName": "timing_tensioner",
+      "label": "Timing tensioner",
+      "category": "timing",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/timing_tensioner",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 56,
+      "wrynchClassName": "timing_chain_guide",
+      "label": "Timing chain guide",
+      "category": "timing",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/timing_chain_guide",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 57,
+      "wrynchClassName": "spark_plug",
+      "label": "Spark plug",
+      "category": "ignition",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/spark_plug",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 58,
+      "wrynchClassName": "ignition_coil",
+      "label": "Ignition coil",
+      "category": "ignition",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/ignition_coil",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 59,
+      "wrynchClassName": "spark_plug_wire",
+      "label": "Spark plug wire",
+      "category": "ignition",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/spark_plug_wire",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 60,
+      "wrynchClassName": "cabin_air_filter",
+      "label": "Cabin air filter",
+      "category": "cabin_filtration",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/cabin_air_filter",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 61,
+      "wrynchClassName": "cabin_air_filter_access_cover",
+      "label": "Cabin air filter access cover",
+      "category": "cabin_filtration",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/cabin_air_filter_access_cover",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 62,
+      "wrynchClassName": "fuel_tank",
+      "label": "Fuel tank",
+      "category": "fuel_system",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fuel_tank",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 63,
+      "wrynchClassName": "fuel_filler_neck",
+      "label": "Fuel filler neck",
+      "category": "fuel_system",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fuel_filler_neck",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 64,
+      "wrynchClassName": "fuel_cap",
+      "label": "Fuel cap",
+      "category": "fuel_system",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fuel_cap",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 65,
+      "wrynchClassName": "fuel_line",
+      "label": "Fuel line",
+      "category": "fuel_system",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fuel_line",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 66,
+      "wrynchClassName": "fuel_filter",
+      "label": "Fuel filter",
+      "category": "fuel_system",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fuel_filter",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 67,
+      "wrynchClassName": "fuel_rail",
+      "label": "Fuel rail",
+      "category": "fuel_system",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fuel_rail",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 68,
+      "wrynchClassName": "fuel_injector",
+      "label": "Fuel injector",
+      "category": "fuel_system",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fuel_injector",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 69,
+      "wrynchClassName": "fuel_pump",
+      "label": "Fuel pump",
+      "category": "fuel_system",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fuel_pump",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 70,
+      "wrynchClassName": "tire_valve_stem",
+      "label": "Tire valve stem",
+      "category": "wheels_tires",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/tire_valve_stem",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 71,
+      "wrynchClassName": "brake_rotor",
+      "label": "Brake rotor",
+      "category": "brakes",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_rotor",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 72,
+      "wrynchClassName": "brake_caliper",
+      "label": "Brake caliper",
+      "category": "brakes",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_caliper",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "fixed",
+        "floating"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 73,
+      "wrynchClassName": "brake_pad",
+      "label": "Brake pad",
+      "category": "brakes",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_pad",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 74,
+      "wrynchClassName": "brake_drum",
+      "label": "Brake drum",
+      "category": "brakes",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_drum",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 75,
+      "wrynchClassName": "brake_shoe",
+      "label": "Brake shoe",
+      "category": "brakes",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_shoe",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 76,
+      "wrynchClassName": "brake_backing_plate",
+      "label": "Brake backing plate",
+      "category": "brakes",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_backing_plate",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 77,
+      "wrynchClassName": "brake_hose",
+      "label": "Brake hose",
+      "category": "brakes",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_hose",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 78,
+      "wrynchClassName": "brake_line",
+      "label": "Brake line",
+      "category": "brakes",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_line",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 79,
+      "wrynchClassName": "parking_brake_cable",
+      "label": "Parking brake cable",
+      "category": "brakes",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/parking_brake_cable",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 80,
+      "wrynchClassName": "brake_wheel_cylinder",
+      "label": "Brake wheel cylinder",
+      "category": "brakes",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_wheel_cylinder",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 81,
+      "wrynchClassName": "shock_absorber",
+      "label": "Shock absorber",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/shock_absorber",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 82,
+      "wrynchClassName": "strut_assembly",
+      "label": "Strut assembly",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/strut_assembly",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 83,
+      "wrynchClassName": "coil_spring",
+      "label": "Coil spring",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/coil_spring",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 84,
+      "wrynchClassName": "leaf_spring",
+      "label": "Leaf spring",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/leaf_spring",
+      "positions": [
+        "left_rear",
+        "right_rear",
+        "left_front",
+        "right_front"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 85,
+      "wrynchClassName": "air_spring",
+      "label": "Air spring",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/air_spring",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 86,
+      "wrynchClassName": "torsion_bar",
+      "label": "Torsion bar",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/torsion_bar",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 87,
+      "wrynchClassName": "control_arm",
+      "label": "Control arm",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/control_arm",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "upper",
+        "lower",
+        "trailing"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 88,
+      "wrynchClassName": "ball_joint",
+      "label": "Ball joint",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/ball_joint",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 89,
+      "wrynchClassName": "suspension_bushing",
+      "label": "Suspension bushing",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/suspension_bushing",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 90,
+      "wrynchClassName": "sway_bar",
+      "label": "Sway bar",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/sway_bar",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 91,
+      "wrynchClassName": "sway_bar_link",
+      "label": "Sway bar link",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/sway_bar_link",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 92,
+      "wrynchClassName": "sway_bar_bushing",
+      "label": "Sway bar bushing",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/sway_bar_bushing",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 93,
+      "wrynchClassName": "steering_knuckle",
+      "label": "Steering knuckle",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/steering_knuckle",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 94,
+      "wrynchClassName": "subframe",
+      "label": "Subframe",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/subframe",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 95,
+      "wrynchClassName": "bump_stop",
+      "label": "Bump stop",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/bump_stop",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 96,
+      "wrynchClassName": "outer_tie_rod_end",
+      "label": "Outer tie rod end",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/outer_tie_rod_end",
+      "positions": [
+        "left",
+        "right"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 97,
+      "wrynchClassName": "inner_tie_rod",
+      "label": "Inner tie rod",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/inner_tie_rod",
+      "positions": [
+        "left",
+        "right"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 98,
+      "wrynchClassName": "tie_rod_adjusting_sleeve",
+      "label": "Tie rod adjusting sleeve",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/tie_rod_adjusting_sleeve",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 99,
+      "wrynchClassName": "steering_rack",
+      "label": "Steering rack",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/steering_rack",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 100,
+      "wrynchClassName": "steering_rack_boot",
+      "label": "Steering rack boot",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/steering_rack_boot",
+      "positions": [
+        "left",
+        "right"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 101,
+      "wrynchClassName": "steering_gearbox",
+      "label": "Steering gearbox",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/steering_gearbox",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 102,
+      "wrynchClassName": "pitman_arm",
+      "label": "Pitman arm",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/pitman_arm",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 103,
+      "wrynchClassName": "idler_arm",
+      "label": "Idler arm",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/idler_arm",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 104,
+      "wrynchClassName": "center_link",
+      "label": "Center link",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/center_link",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 105,
+      "wrynchClassName": "drag_link",
+      "label": "Drag link",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/drag_link",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 106,
+      "wrynchClassName": "steering_shaft",
+      "label": "Steering shaft",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/steering_shaft",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 107,
+      "wrynchClassName": "steering_stabilizer",
+      "label": "Steering stabilizer",
+      "category": "steering",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/steering_stabilizer",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 108,
+      "wrynchClassName": "cv_axle",
+      "label": "Cv axle",
+      "category": "driveline",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/cv_axle",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 109,
+      "wrynchClassName": "cv_boot",
+      "label": "Cv boot",
+      "category": "driveline",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/cv_boot",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 110,
+      "wrynchClassName": "driveshaft",
+      "label": "Driveshaft",
+      "category": "driveline",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/driveshaft",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "required_if_multiple_axles",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 111,
+      "wrynchClassName": "universal_joint",
+      "label": "Universal joint",
+      "category": "driveline",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/universal_joint",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 112,
+      "wrynchClassName": "driveshaft_support_bearing",
+      "label": "Driveshaft support bearing",
+      "category": "driveline",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/driveshaft_support_bearing",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 113,
+      "wrynchClassName": "driveshaft_flex_disc",
+      "label": "Driveshaft flex disc",
+      "category": "driveline",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/driveshaft_flex_disc",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 114,
+      "wrynchClassName": "axle_housing",
+      "label": "Axle housing",
+      "category": "driveline",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/axle_housing",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 115,
+      "wrynchClassName": "powertrain_mount",
+      "label": "Powertrain mount",
+      "category": "driveline",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/powertrain_mount",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 116,
+      "wrynchClassName": "engine_oil_pan",
+      "label": "Engine oil pan",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_oil_pan",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 117,
+      "wrynchClassName": "engine_oil_filter",
+      "label": "Engine oil filter",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_oil_filter",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 118,
+      "wrynchClassName": "engine_drain_plug",
+      "label": "Engine drain plug",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_drain_plug",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 119,
+      "wrynchClassName": "valve_cover",
+      "label": "Valve cover",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/valve_cover",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 120,
+      "wrynchClassName": "engine_front_cover",
+      "label": "Engine front cover",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_front_cover",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 121,
+      "wrynchClassName": "oil_cooler",
+      "label": "Oil cooler",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/oil_cooler",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 122,
+      "wrynchClassName": "transmission_housing",
+      "label": "Transmission housing",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/transmission_housing",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 123,
+      "wrynchClassName": "differential_housing",
+      "label": "Differential housing",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/differential_housing",
+      "positions": [
+        "front",
+        "rear",
+        "center"
+      ],
+      "positionRule": "required_if_multiple_axles",
+      "subtypes": [
+        "front",
+        "rear",
+        "center"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 124,
+      "wrynchClassName": "differential_cover",
+      "label": "Differential cover",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/differential_cover",
+      "positions": [
+        "front",
+        "rear",
+        "center"
+      ],
+      "positionRule": "required_if_multiple_axles",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 125,
+      "wrynchClassName": "transfer_case",
+      "label": "Transfer case",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/transfer_case",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 126,
+      "wrynchClassName": "power_transfer_unit",
+      "label": "Power transfer unit",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/power_transfer_unit",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 127,
+      "wrynchClassName": "differential_fill_plug",
+      "label": "Differential fill plug",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/differential_fill_plug",
+      "positions": [
+        "front",
+        "rear",
+        "center"
+      ],
+      "positionRule": "required_if_multiple_axles",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 128,
+      "wrynchClassName": "differential_drain_plug",
+      "label": "Differential drain plug",
+      "category": "powertrain_underbody",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/differential_drain_plug",
+      "positions": [
+        "front",
+        "rear",
+        "center"
+      ],
+      "positionRule": "required_if_multiple_axles",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 129,
+      "wrynchClassName": "exhaust_manifold",
+      "label": "Exhaust manifold",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exhaust_manifold",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 130,
+      "wrynchClassName": "exhaust_pipe",
+      "label": "Exhaust pipe",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exhaust_pipe",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 131,
+      "wrynchClassName": "exhaust_flex_joint",
+      "label": "Exhaust flex joint",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exhaust_flex_joint",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 132,
+      "wrynchClassName": "catalytic_converter",
+      "label": "Catalytic converter",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/catalytic_converter",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 133,
+      "wrynchClassName": "diesel_particulate_filter",
+      "label": "Diesel particulate filter",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/diesel_particulate_filter",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 134,
+      "wrynchClassName": "muffler",
+      "label": "Muffler",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/muffler",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 135,
+      "wrynchClassName": "exhaust_resonator",
+      "label": "Exhaust resonator",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exhaust_resonator",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 136,
+      "wrynchClassName": "exhaust_hanger",
+      "label": "Exhaust hanger",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exhaust_hanger",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 137,
+      "wrynchClassName": "exhaust_heat_shield",
+      "label": "Exhaust heat shield",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exhaust_heat_shield",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 138,
+      "wrynchClassName": "exhaust_clamp",
+      "label": "Exhaust clamp",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exhaust_clamp",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 139,
+      "wrynchClassName": "exhaust_flange",
+      "label": "Exhaust flange",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exhaust_flange",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 140,
+      "wrynchClassName": "exhaust_sensor",
+      "label": "Exhaust sensor",
+      "category": "exhaust",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exhaust_sensor",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [
+        "oxygen",
+        "air_fuel_ratio",
+        "nox",
+        "temperature"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 141,
+      "wrynchClassName": "hood",
+      "label": "Hood",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/hood",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 142,
+      "wrynchClassName": "roof_panel",
+      "label": "Roof panel",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/roof_panel",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 143,
+      "wrynchClassName": "fender",
+      "label": "Fender",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fender",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 144,
+      "wrynchClassName": "quarter_panel",
+      "label": "Quarter panel",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/quarter_panel",
+      "positions": [
+        "left_rear",
+        "right_rear",
+        "rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 145,
+      "wrynchClassName": "rocker_panel",
+      "label": "Rocker panel",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/rocker_panel",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 146,
+      "wrynchClassName": "door",
+      "label": "Door",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/door",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_mid",
+        "right_mid",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "front_hinged",
+        "rear_hinged",
+        "gullwing",
+        "scissor",
+        "butterfly"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 147,
+      "wrynchClassName": "cowl_panel",
+      "label": "Cowl panel",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/cowl_panel",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 148,
+      "wrynchClassName": "rear_body_panel",
+      "label": "Rear body panel",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/rear_body_panel",
+      "positions": [
+        "rear"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 149,
+      "wrynchClassName": "cab_corner",
+      "label": "Cab corner",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/cab_corner",
+      "positions": [
+        "left_rear",
+        "right_rear",
+        "rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 150,
+      "wrynchClassName": "pickup_bed_side_panel",
+      "label": "Pickup bed side panel",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/pickup_bed_side_panel",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 151,
+      "wrynchClassName": "pickup_bed_floor",
+      "label": "Pickup bed floor",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/pickup_bed_floor",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 152,
+      "wrynchClassName": "cargo_body_panel",
+      "label": "Cargo body panel",
+      "category": "body_panel",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/cargo_body_panel",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 153,
+      "wrynchClassName": "trunk_lid",
+      "label": "Trunk lid",
+      "category": "closure",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/trunk_lid",
+      "positions": [
+        "rear"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 154,
+      "wrynchClassName": "liftgate",
+      "label": "Liftgate",
+      "category": "closure",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/liftgate",
+      "positions": [
+        "rear"
+      ],
+      "positionRule": "implied",
+      "subtypes": [
+        "manual",
+        "power",
+        "split"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 155,
+      "wrynchClassName": "tailgate",
+      "label": "Tailgate",
+      "category": "closure",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/tailgate",
+      "positions": [
+        "rear"
+      ],
+      "positionRule": "implied",
+      "subtypes": [
+        "conventional",
+        "split",
+        "multi_function"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 156,
+      "wrynchClassName": "sliding_door",
+      "label": "Sliding door",
+      "category": "closure",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/sliding_door",
+      "positions": [
+        "left",
+        "right"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "manual",
+        "power"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 157,
+      "wrynchClassName": "rear_barn_door",
+      "label": "Rear barn door",
+      "category": "closure",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/rear_barn_door",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 158,
+      "wrynchClassName": "cargo_rollup_door",
+      "label": "Cargo roll-up door",
+      "category": "closure",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/cargo_rollup_door",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 159,
+      "wrynchClassName": "utility_compartment_door",
+      "label": "Utility compartment door",
+      "category": "closure",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/utility_compartment_door",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 160,
+      "wrynchClassName": "exterior_access_hatch",
+      "label": "Exterior access hatch",
+      "category": "closure",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exterior_access_hatch",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 161,
+      "wrynchClassName": "fuel_filler_door",
+      "label": "Fuel filler door",
+      "category": "closure",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fuel_filler_door",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 162,
+      "wrynchClassName": "charge_port_door",
+      "label": "Charge port door",
+      "category": "closure",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/charge_port_door",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 163,
+      "wrynchClassName": "bumper",
+      "label": "Bumper",
+      "category": "fascia",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/bumper",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "steel",
+        "aluminum",
+        "composite",
+        "step_bumper"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 164,
+      "wrynchClassName": "fascia_panel",
+      "label": "Fascia panel",
+      "category": "fascia",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fascia_panel",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 165,
+      "wrynchClassName": "grille",
+      "label": "Grille",
+      "category": "fascia",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/grille",
+      "positions": [
+        "front"
+      ],
+      "positionRule": "implied",
+      "subtypes": [
+        "upper",
+        "lower",
+        "center"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 166,
+      "wrynchClassName": "active_grille_shutter",
+      "label": "Active grille shutter",
+      "category": "fascia",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/active_grille_shutter",
+      "positions": [
+        "front"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 167,
+      "wrynchClassName": "valance_panel",
+      "label": "Valance panel",
+      "category": "fascia",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/valance_panel",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 168,
+      "wrynchClassName": "air_dam",
+      "label": "Air dam",
+      "category": "aero",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/air_dam",
+      "positions": [
+        "front"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 169,
+      "wrynchClassName": "splitter",
+      "label": "Splitter",
+      "category": "aero",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/splitter",
+      "positions": [
+        "front"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 170,
+      "wrynchClassName": "diffuser",
+      "label": "Diffuser",
+      "category": "aero",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/diffuser",
+      "positions": [
+        "rear"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 171,
+      "wrynchClassName": "spoiler",
+      "label": "Spoiler",
+      "category": "aero",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/spoiler",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [
+        "decklid",
+        "roof",
+        "lip"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 172,
+      "wrynchClassName": "wing",
+      "label": "Wing",
+      "category": "aero",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/wing",
+      "positions": [
+        "rear"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 173,
+      "wrynchClassName": "side_skirt",
+      "label": "Side skirt",
+      "category": "aero",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/side_skirt",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 174,
+      "wrynchClassName": "aerodynamic_side_fairing",
+      "label": "Aerodynamic side fairing",
+      "category": "aero",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/aerodynamic_side_fairing",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 175,
+      "wrynchClassName": "cab_roof_fairing",
+      "label": "Cab roof fairing",
+      "category": "aero",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/cab_roof_fairing",
+      "positions": [
+        "roof"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 176,
+      "wrynchClassName": "windshield",
+      "label": "Windshield",
+      "category": "glass",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/windshield",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 177,
+      "wrynchClassName": "rear_window_glass",
+      "label": "Rear window glass",
+      "category": "glass",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/rear_window_glass",
+      "positions": [
+        "rear"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 178,
+      "wrynchClassName": "side_window_glass",
+      "label": "Side window glass",
+      "category": "glass",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/side_window_glass",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 179,
+      "wrynchClassName": "quarter_window_glass",
+      "label": "Quarter window glass",
+      "category": "glass",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/quarter_window_glass",
+      "positions": [
+        "left_rear",
+        "right_rear",
+        "rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 180,
+      "wrynchClassName": "vent_window_glass",
+      "label": "Vent window glass",
+      "category": "glass",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/vent_window_glass",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 181,
+      "wrynchClassName": "roof_glass",
+      "label": "Roof glass",
+      "category": "glass",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/roof_glass",
+      "positions": [
+        "roof"
+      ],
+      "positionRule": "implied",
+      "subtypes": [
+        "fixed",
+        "sliding",
+        "panoramic"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 182,
+      "wrynchClassName": "convertible_soft_top",
+      "label": "Convertible soft top",
+      "category": "roof",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/convertible_soft_top",
+      "positions": [
+        "roof"
+      ],
+      "positionRule": "implied",
+      "subtypes": [
+        "manual",
+        "power"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 183,
+      "wrynchClassName": "removable_hardtop",
+      "label": "Removable hardtop",
+      "category": "roof",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/removable_hardtop",
+      "positions": [
+        "roof"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 184,
+      "wrynchClassName": "side_mirror_housing",
+      "label": "Side mirror housing",
+      "category": "mirror",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/side_mirror_housing",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "manual_fold",
+        "power_fold",
+        "towing"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 185,
+      "wrynchClassName": "side_mirror_glass",
+      "label": "Side mirror glass",
+      "category": "mirror",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/side_mirror_glass",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 186,
+      "wrynchClassName": "body_cladding",
+      "label": "Body cladding",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/body_cladding",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 187,
+      "wrynchClassName": "fender_flare",
+      "label": "Fender flare",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/fender_flare",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 188,
+      "wrynchClassName": "wheel_arch_molding",
+      "label": "Wheel arch molding",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/wheel_arch_molding",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 189,
+      "wrynchClassName": "body_side_molding",
+      "label": "Body side molding",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/body_side_molding",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 190,
+      "wrynchClassName": "rocker_molding",
+      "label": "Rocker molding",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/rocker_molding",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 191,
+      "wrynchClassName": "beltline_molding",
+      "label": "Beltline molding",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/beltline_molding",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 192,
+      "wrynchClassName": "window_molding",
+      "label": "Window molding",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/window_molding",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 193,
+      "wrynchClassName": "windshield_molding",
+      "label": "Windshield molding",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/windshield_molding",
+      "positions": [
+        "front"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 194,
+      "wrynchClassName": "drip_rail",
+      "label": "Drip rail",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/drip_rail",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 195,
+      "wrynchClassName": "door_edge_guard",
+      "label": "Door edge guard",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/door_edge_guard",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 196,
+      "wrynchClassName": "stone_guard",
+      "label": "Stone guard",
+      "category": "protection",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/stone_guard",
+      "positions": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 197,
+      "wrynchClassName": "mud_flap",
+      "label": "Mud flap",
+      "category": "protection",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/mud_flap",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 198,
+      "wrynchClassName": "splash_guard",
+      "label": "Splash guard",
+      "category": "protection",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/splash_guard",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 199,
+      "wrynchClassName": "wheelhouse_liner",
+      "label": "Wheelhouse liner",
+      "category": "protection",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/wheelhouse_liner",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 200,
+      "wrynchClassName": "underbody_splash_shield",
+      "label": "Underbody splash shield",
+      "category": "protection",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/underbody_splash_shield",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 201,
+      "wrynchClassName": "skid_plate",
+      "label": "Skid plate",
+      "category": "protection",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/skid_plate",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 202,
+      "wrynchClassName": "exterior_door_handle",
+      "label": "Exterior door handle",
+      "category": "hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exterior_door_handle",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 203,
+      "wrynchClassName": "exterior_lock_cylinder",
+      "label": "Exterior lock cylinder",
+      "category": "hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exterior_lock_cylinder",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 204,
+      "wrynchClassName": "closure_hinge",
+      "label": "Closure hinge",
+      "category": "hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/closure_hinge",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 205,
+      "wrynchClassName": "hood_scoop",
+      "label": "Hood scoop",
+      "category": "hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/hood_scoop",
+      "positions": [
+        "front"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 206,
+      "wrynchClassName": "body_vent",
+      "label": "Body vent",
+      "category": "hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/body_vent",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 207,
+      "wrynchClassName": "washer_nozzle",
+      "label": "Washer nozzle",
+      "category": "hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/washer_nozzle",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 208,
+      "wrynchClassName": "antenna",
+      "label": "Antenna",
+      "category": "hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/antenna",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [
+        "mast",
+        "shark_fin",
+        "integrated"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 209,
+      "wrynchClassName": "emblem",
+      "label": "Emblem",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/emblem",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 210,
+      "wrynchClassName": "nameplate_badge",
+      "label": "Nameplate/badge",
+      "category": "trim",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/nameplate_badge",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 211,
+      "wrynchClassName": "license_plate",
+      "label": "License plate",
+      "category": "hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/license_plate",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 212,
+      "wrynchClassName": "license_plate_bracket",
+      "label": "License plate bracket",
+      "category": "hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/license_plate_bracket",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 213,
+      "wrynchClassName": "tow_hook",
+      "label": "Tow hook",
+      "category": "towing",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/tow_hook",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 214,
+      "wrynchClassName": "trailer_hitch_receiver",
+      "label": "Trailer hitch receiver",
+      "category": "towing",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/trailer_hitch_receiver",
+      "positions": [
+        "rear"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 215,
+      "wrynchClassName": "trailer_electrical_connector",
+      "label": "Trailer electrical connector",
+      "category": "towing",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/trailer_electrical_connector",
+      "positions": [
+        "rear"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 216,
+      "wrynchClassName": "bumper_step_pad",
+      "label": "Bumper step pad",
+      "category": "hardware",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/bumper_step_pad",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 217,
+      "wrynchClassName": "roof_rail",
+      "label": "Roof rail",
+      "category": "roof_cargo",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/roof_rail",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 218,
+      "wrynchClassName": "roof_rack_crossbar",
+      "label": "Roof rack crossbar",
+      "category": "roof_cargo",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/roof_rack_crossbar",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 219,
+      "wrynchClassName": "tonneau_cover",
+      "label": "Tonneau cover",
+      "category": "pickup",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/tonneau_cover",
+      "positions": [
+        "bed"
+      ],
+      "positionRule": "implied",
+      "subtypes": [
+        "hard",
+        "soft",
+        "folding",
+        "rolling",
+        "retractable"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 220,
+      "wrynchClassName": "bed_rail_cap",
+      "label": "Bed rail cap",
+      "category": "pickup",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/bed_rail_cap",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 221,
+      "wrynchClassName": "bed_liner",
+      "label": "Bed liner",
+      "category": "pickup",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/bed_liner",
+      "positions": [
+        "bed"
+      ],
+      "positionRule": "implied",
+      "subtypes": [
+        "drop_in",
+        "spray_in"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 222,
+      "wrynchClassName": "bed_step",
+      "label": "Bed step",
+      "category": "pickup",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/bed_step",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 223,
+      "wrynchClassName": "tailgate_step",
+      "label": "Tailgate step",
+      "category": "pickup",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/tailgate_step",
+      "positions": [
+        "rear"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 224,
+      "wrynchClassName": "camper_shell",
+      "label": "Camper shell",
+      "category": "pickup",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/camper_shell",
+      "positions": [
+        "bed"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 225,
+      "wrynchClassName": "spare_tire_cover",
+      "label": "Spare tire cover",
+      "category": "cargo",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/spare_tire_cover",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 226,
+      "wrynchClassName": "external_spare_tire_carrier",
+      "label": "External spare tire carrier",
+      "category": "cargo",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/external_spare_tire_carrier",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 227,
+      "wrynchClassName": "luggage_compartment_door",
+      "label": "Luggage compartment door",
+      "category": "commercial_rv",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/luggage_compartment_door",
+      "positions": [],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 228,
+      "wrynchClassName": "roof_vent",
+      "label": "Roof vent",
+      "category": "commercial_rv",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/roof_vent",
+      "positions": [
+        "roof"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 229,
+      "wrynchClassName": "exterior_ladder",
+      "label": "Exterior ladder",
+      "category": "commercial_rv",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/exterior_ladder",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 230,
+      "wrynchClassName": "rub_rail",
+      "label": "Rub rail",
+      "category": "commercial",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/rub_rail",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 231,
+      "wrynchClassName": "side_guard",
+      "label": "Side guard",
+      "category": "commercial",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/side_guard",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 232,
+      "wrynchClassName": "running_board",
+      "label": "Running board",
+      "category": "step_guard",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/running_board",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 233,
+      "wrynchClassName": "side_step",
+      "label": "Side step",
+      "category": "step_guard",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/side_step",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 234,
+      "wrynchClassName": "nerf_bar",
+      "label": "Nerf bar",
+      "category": "step_guard",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/nerf_bar",
+      "positions": [
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 235,
+      "wrynchClassName": "brush_guard",
+      "label": "Brush guard",
+      "category": "step_guard",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brush_guard",
+      "positions": [
+        "front"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 236,
+      "wrynchClassName": "grille_guard",
+      "label": "Grille guard",
+      "category": "step_guard",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/grille_guard",
+      "positions": [
+        "front"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 237,
+      "wrynchClassName": "bull_bar",
+      "label": "Bull bar",
+      "category": "step_guard",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/bull_bar",
+      "positions": [
+        "front"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 238,
+      "wrynchClassName": "engine_oil",
+      "label": "Engine oil",
+      "category": "fluids",
+      "proposedVkngNodeType": "fluid",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_oil",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [
+        "conventional",
+        "synthetic_blend",
+        "full_synthetic"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 239,
+      "wrynchClassName": "engine_coolant",
+      "label": "Engine coolant",
+      "category": "fluids",
+      "proposedVkngNodeType": "fluid",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_coolant",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [
+        "oat",
+        "hoat",
+        "iat",
+        "pre_mixed"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 240,
+      "wrynchClassName": "brake_fluid",
+      "label": "Brake fluid",
+      "category": "fluids",
+      "proposedVkngNodeType": "fluid",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_fluid",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [
+        "dot3",
+        "dot4",
+        "dot5_1",
+        "dot5"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 241,
+      "wrynchClassName": "automatic_transmission_fluid",
+      "label": "Automatic transmission fluid",
+      "category": "fluids",
+      "proposedVkngNodeType": "fluid",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/automatic_transmission_fluid",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [
+        "atf",
+        "cvt",
+        "dct"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 242,
+      "wrynchClassName": "manual_transmission_fluid",
+      "label": "Manual transmission fluid",
+      "category": "fluids",
+      "proposedVkngNodeType": "fluid",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/manual_transmission_fluid",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 243,
+      "wrynchClassName": "power_steering_fluid",
+      "label": "Power steering fluid",
+      "category": "fluids",
+      "proposedVkngNodeType": "fluid",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/power_steering_fluid",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 244,
+      "wrynchClassName": "differential_fluid",
+      "label": "Differential fluid",
+      "category": "fluids",
+      "proposedVkngNodeType": "fluid",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/differential_fluid",
+      "positions": [
+        "front",
+        "rear",
+        "center"
+      ],
+      "positionRule": "required_if_multiple_axles",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 245,
+      "wrynchClassName": "transfer_case_fluid",
+      "label": "Transfer case fluid",
+      "category": "fluids",
+      "proposedVkngNodeType": "fluid",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/transfer_case_fluid",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 246,
+      "wrynchClassName": "windshield_washer_fluid",
+      "label": "Windshield washer fluid",
+      "category": "fluids",
+      "proposedVkngNodeType": "fluid",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/windshield_washer_fluid",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 247,
+      "wrynchClassName": "diesel_exhaust_fluid",
+      "label": "Diesel exhaust fluid",
+      "category": "fluids",
+      "proposedVkngNodeType": "fluid",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/diesel_exhaust_fluid",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 248,
+      "wrynchClassName": "windshield_washer_reservoir",
+      "label": "Windshield washer reservoir",
+      "category": "washer_wiper",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/windshield_washer_reservoir",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 249,
+      "wrynchClassName": "windshield_washer_pump",
+      "label": "Windshield washer pump",
+      "category": "washer_wiper",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/windshield_washer_pump",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 250,
+      "wrynchClassName": "wiper_motor",
+      "label": "Wiper motor",
+      "category": "washer_wiper",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/wiper_motor",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "required_if_multiple",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 251,
+      "wrynchClassName": "wheel_hub_bearing",
+      "label": "Wheel hub/bearing",
+      "category": "wheel_end",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/wheel_hub_bearing",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "hub_assembly",
+        "pressed_bearing",
+        "tapered_bearing"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 252,
+      "wrynchClassName": "wheel_lug_nut",
+      "label": "Wheel lug nut/bolt",
+      "category": "wheel_end",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/wheel_lug_nut",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "lug_nut",
+        "lug_bolt",
+        "wheel_lock"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 253,
+      "wrynchClassName": "wheel_speed_sensor",
+      "label": "Wheel speed sensor",
+      "category": "wheel_end",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/wheel_speed_sensor",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 254,
+      "wrynchClassName": "tpms_sensor",
+      "label": "TPMS sensor",
+      "category": "wheels_tires",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/tpms_sensor",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "direct",
+        "indirect"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 255,
+      "wrynchClassName": "spare_tire",
+      "label": "Spare tire",
+      "category": "wheels_tires",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/spare_tire",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [
+        "full_size",
+        "compact",
+        "none_inflator_kit"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 256,
+      "wrynchClassName": "brake_booster",
+      "label": "Brake booster",
+      "category": "brake_hydraulics",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_booster",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [
+        "vacuum",
+        "hydraulic",
+        "electric"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 257,
+      "wrynchClassName": "parking_brake_control",
+      "label": "Parking brake control",
+      "category": "cabin_controls",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/parking_brake_control",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [
+        "lever",
+        "pedal",
+        "electric_switch"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 258,
+      "wrynchClassName": "strut_mount",
+      "label": "Strut mount",
+      "category": "suspension",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/strut_mount",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 259,
+      "wrynchClassName": "engine_assembly",
+      "label": "Engine assembly",
+      "category": "engine",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/engine_assembly",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 260,
+      "wrynchClassName": "radiator_cooling_fan",
+      "label": "Radiator cooling fan",
+      "category": "cooling",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/radiator_cooling_fan",
+      "positions": [
+        "left",
+        "right",
+        "center"
+      ],
+      "positionRule": "optional",
+      "subtypes": [
+        "electric",
+        "clutch"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 261,
+      "wrynchClassName": "alternator",
+      "label": "Alternator",
+      "category": "charging_starting",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/alternator",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 262,
+      "wrynchClassName": "starter_motor",
+      "label": "Starter motor",
+      "category": "charging_starting",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/starter_motor",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 263,
+      "wrynchClassName": "ac_compressor",
+      "label": "A/C compressor",
+      "category": "hvac",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/ac_compressor",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [
+        "belt_driven",
+        "electric"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 264,
+      "wrynchClassName": "ac_condenser",
+      "label": "A/C condenser",
+      "category": "hvac",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/ac_condenser",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 265,
+      "wrynchClassName": "ac_refrigerant_line",
+      "label": "A/C refrigerant line",
+      "category": "hvac",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/ac_refrigerant_line",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [
+        "high_side",
+        "low_side"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 266,
+      "wrynchClassName": "cabin_blower_motor",
+      "label": "Cabin blower motor",
+      "category": "hvac",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/cabin_blower_motor",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 267,
+      "wrynchClassName": "seat_belt",
+      "label": "Seat belt",
+      "category": "occupant_safety",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/seat_belt",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_mid",
+        "center",
+        "right_mid",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 268,
+      "wrynchClassName": "seat",
+      "label": "Seat",
+      "category": "cabin",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/seat",
+      "positions": [
+        "left_front",
+        "right_front",
+        "left_mid",
+        "center",
+        "right_mid",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "bucket",
+        "bench",
+        "split_bench"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 269,
+      "wrynchClassName": "steering_wheel",
+      "label": "Steering wheel",
+      "category": "cabin_controls",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/steering_wheel",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 270,
+      "wrynchClassName": "brake_pedal",
+      "label": "Brake pedal",
+      "category": "cabin_controls",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/brake_pedal",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 271,
+      "wrynchClassName": "interior_lamp",
+      "label": "Interior lamp",
+      "category": "lighting",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/interior_lamp",
+      "positions": [
+        "front",
+        "center",
+        "rear",
+        "cargo_area"
+      ],
+      "positionRule": "optional",
+      "subtypes": [
+        "dome",
+        "map",
+        "cargo",
+        "footwell"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 272,
+      "wrynchClassName": "backup_camera",
+      "label": "Backup camera",
+      "category": "adas",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/backup_camera",
+      "positions": [
+        "rear"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 273,
+      "wrynchClassName": "adas_forward_camera",
+      "label": "ADAS forward camera",
+      "category": "adas",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/adas_forward_camera",
+      "positions": [
+        "front"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 274,
+      "wrynchClassName": "adas_radar_sensor",
+      "label": "ADAS radar sensor",
+      "category": "adas",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/adas_radar_sensor",
+      "positions": [
+        "front",
+        "rear",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "long_range",
+        "short_range",
+        "blind_spot"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 275,
+      "wrynchClassName": "parking_sensor",
+      "label": "Parking sensor",
+      "category": "adas",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/parking_sensor",
+      "positions": [
+        "front",
+        "rear",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 276,
+      "wrynchClassName": "high_voltage_battery_pack",
+      "label": "High-voltage battery pack",
+      "category": "ev_high_voltage",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/high_voltage_battery_pack",
+      "positions": [
+        "underbody"
+      ],
+      "positionRule": "implied",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 277,
+      "wrynchClassName": "high_voltage_cable",
+      "label": "High-voltage cable",
+      "category": "ev_high_voltage",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/high_voltage_cable",
+      "positions": [],
+      "positionRule": "optional",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 278,
+      "wrynchClassName": "charge_port_inlet",
+      "label": "Charge port inlet",
+      "category": "ev_high_voltage",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/charge_port_inlet",
+      "positions": [
+        "front",
+        "rear",
+        "left_front",
+        "right_front",
+        "left_rear",
+        "right_rear"
+      ],
+      "positionRule": "required",
+      "subtypes": [
+        "j1772",
+        "ccs1",
+        "nacs",
+        "chademo"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 279,
+      "wrynchClassName": "electric_drive_unit",
+      "label": "Electric drive unit",
+      "category": "ev_high_voltage",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/electric_drive_unit",
+      "positions": [
+        "front",
+        "rear"
+      ],
+      "positionRule": "required_if_multiple_axles",
+      "subtypes": [],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 280,
+      "wrynchClassName": "warning_indicator",
+      "label": "Dashboard warning indicator",
+      "category": "controls_context",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/warning_indicator",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [
+        "check_engine",
+        "check_engine_flashing",
+        "abs",
+        "brake",
+        "airbag_srs",
+        "oil_pressure",
+        "coolant_temperature",
+        "charging",
+        "tpms",
+        "stability_control",
+        "power_steering",
+        "ev_system",
+        "maintenance_reminder"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    },
+    {
+      "wrynchClassId": 281,
+      "wrynchClassName": "thermostat",
+      "label": "Thermostat",
+      "category": "cooling",
+      "proposedVkngNodeType": "component",
+      "proposedCanonicalId": "https://vkng.wrynch.dev/ontology#component/thermostat",
+      "positions": [],
+      "positionRule": "none",
+      "subtypes": [
+        "conventional",
+        "electronically_controlled"
+      ],
+      "mappingStatus": "candidate_requires_review"
+    }
+  ]
+}
