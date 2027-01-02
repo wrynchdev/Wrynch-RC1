@@ -48,3 +48,37 @@ Repository-defined coverage is therefore **7 of 282 candidate classes**. The oth
 - `wrynchdev/Wrynch-RC1/src/vkng/ontology/wrynch-component-seed.v1.3.json`
 - `wrynchdev/Wrynch-RC1/src/vkng/ontology/wrynch-component-mappings.v1.3.json`
 - `wrynchdev/Wrynch-RC1/server/vkngAdapter.ts`
+
+
+## Live VKNG verification addendum — 2027-01-01
+
+The VKNG Supabase project was restored with explicit user approval and reached `ACTIVE_HEALTHY`. The following checks were read-only; no rows, schema, functions, migrations, or mapping statuses were changed.
+
+### Live database state
+
+- Applied migration history includes `20261130072343 / wrynch_component_catalog_coverage` (migration 0005).
+- `public.vkng_node` contains 640 rows: 275 `component`, 363 `observation`, and 2 `vehicle` nodes.
+- All 275 component nodes use namespace `vkng`.
+- The checked component namespace/external-id pair query returned no duplicates.
+- `vkng_relationship` contains 726 rows; Wrynch vehicle links: 2; Wrynch observation links: 363.
+- The four exposed integration RPC signatures were confirmed: `vkng_get_wrynch_component_history`, `vkng_record_wrynch_observation`, `vkng_record_wrynch_observations`, and `vkng_resolve_wrynch_vehicle`. The history RPC accepts `p_component_external_id text`.
+
+### Live parity result
+
+A direct comparison of all 282 Wrynch candidate class names against live `vkng_node.external_id` in namespace `vkng` found **275 exact matches and 7 missing candidates**:
+
+- `power_steering_fluid`
+- `differential_fluid`
+- `transfer_case_fluid`
+- `manual_transmission_fluid`
+- `windshield_washer_fluid`
+- `diesel_exhaust_fluid`
+- `vin_stamping`
+
+The seven existing entries previously identified in migration 0005 are present in the live catalog. The live catalog therefore contains 268 additional matching candidate IDs beyond those seven migration declarations. This corrects the earlier repository-only coverage statement: **live name coverage is 275/282 (97.5%)**, not 7/282. The migration file review alone was not a complete representation of the live catalog contents.
+
+### Remaining semantic issue and release posture
+
+The four existing fluid candidates that were directly checked (`engine_oil`, `engine_coolant`, `brake_fluid`, and `automatic_transmission_fluid`) are stored as node type `component`, while the Wrynch candidate seed proposes node type `fluid` for fluid-category classes. Exact external-ID existence does not resolve this domain-type mismatch. The missing six fluid concepts also require an explicit decision on whether they should be represented as `fluid` nodes or inspection-addressable `component` nodes.
+
+The mapping registry remains `review_required` with zero approved mappings. No mapping was activated, no database writes or migrations were performed, and no production deployment was made. Next engineering step: build a machine-checkable parity report and semantic review queue, then resolve fluid modelling and `vin_stamping` before any mapping approval.
